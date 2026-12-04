@@ -542,6 +542,39 @@ section[id]{scroll-margin-top:var(--hh)}
 }
 .c4:focus-within .c4in{background:#fff;box-shadow:0 0 0 2px var(--gold)}
 @media(prefers-reduced-motion:reduce){.c4in,.c4 i,.c4 h3{transition:none!important;transform:none!important}}
+
+/* how we work: graphics over the stage photos */
+.zg{position:absolute;inset:0;pointer-events:none;z-index:2}
+.zimg::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#0b0907b3 0%,#0b090726 34%,transparent 55%),linear-gradient(180deg,#0b090759,transparent 30%)}
+.zc{position:absolute;width:34px;height:34px;border:2px solid var(--gold);opacity:.95;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.zc.tl{top:18px;left:18px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.zc.tr{top:18px;right:18px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.zc.bl{bottom:18px;left:18px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.zc.br{bottom:18px;right:18px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.zz.rev .zc.tr,.zz:not(.rev) .zc.tl{opacity:0}
+.zring{position:absolute;top:22px;right:22px;width:68px;height:68px;border-radius:50%;background:#0b0907a6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center}
+.zz.rev .zring{right:auto;left:22px}
+.zimg .zn{z-index:3}
+.zc{display:none!important}
+.zring svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}
+.zring circle{fill:none;stroke-width:3}
+.zring .rb{stroke:#ffffff2e}
+.zring .rf{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset 1.4s cubic-bezier(.19,1,.22,1) .3s}
+.zz.seen .zring .rf{stroke-dashoffset:calc(176 * (1 - var(--p)))}
+.zico{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.zchip{position:absolute;left:22px;bottom:22px;display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:16px;background:#0b090799;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid #ffffff26}
+.zz.rev .zchip{left:auto;right:22px;align-items:flex-end}
+.zchip b{font:600 18px var(--serif);letter-spacing:-.01em}
+.zchip small{font:500 12px var(--sans);opacity:.8;letter-spacing:.04em}
+.zdots{display:flex;gap:5px}
+.zdots i{width:16px;height:4px;border-radius:4px;background:#ffffff40;transition:background .5s,width .5s}
+.zdots i.on{background:var(--gold)}
+.zdots i.on:last-of-type{width:26px}
+.zscan{position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,transparent,#fcb04026,transparent);opacity:0}
+.zz.seen .zscan{animation:zscan 2.4s cubic-bezier(.4,0,.2,1) .2s 1 both}
+@keyframes zscan{0%{top:-30%;opacity:0}15%{opacity:1}100%{top:100%;opacity:0}}
+@media(max-width:820px){.zring{width:54px;height:54px;top:14px;right:14px}.zchip{left:14px;bottom:14px;padding:9px 12px}.zchip b{font-size:15px}.zc{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.zz .zring .rf{stroke-dashoffset:calc(176 * (1 - var(--p)));transition:none}.zscan{display:none}}
 </style>
 </head>
 <body>
@@ -822,7 +855,9 @@ const FAQS=[
 /* ---------- render ---------- */
 $('#cards4').innerHTML=WHY.map((w,i)=>`<div class="c4 rv" tabindex="0"><div class="c4in"><i>0${i+1}</i><h3>${esc(w[0])}</h3><p>${esc(w[1])}</p><span class="c4bar" aria-hidden="true"></span></div></div>`).join('');
 {const cs=$$('#cards4 .c4');cs.forEach((c,i)=>{c.style.transitionDelay=(i*90)+'ms';const inn=$('.c4in',c);if(RM||!matchMedia('(hover:hover)').matches)return;c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;inn.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');inn.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');inn.style.setProperty('--mx',(x*100).toFixed(1)+'%');inn.style.setProperty('--my',(y*100).toFixed(1)+'%')});c.addEventListener('pointerleave',()=>{inn.style.setProperty('--rx','0deg');inn.style.setProperty('--ry','0deg')})})}
-$('#stg').innerHTML=STAGES.map((s,i)=>`<article class="zz${i%2?' rev':''}" style="--i:${i}"><div class="zimg"><img src="img/${s[1]}.webp" alt="${esc(s[0])} stage" loading="lazy"><span class="zn">0${i+1}</span></div><div class="ztxt"><span class="zbig" aria-hidden="true">0${i+1}</span><h3>${esc(s[0])}</h3><div class="sub">${esc(s[2])}</div><ul>${s[3].map(([ic,t])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>${esc(t)}</li>`).join('')}</ul></div><span class="zstep">${i+1} / ${STAGES.length}</span></article>`).join('');
+const STIMG=['consult','review','design','quote','execute','handover'].map(n=>`https://homasm.com/wp-content/uploads/homasm-new/img/st/${n}-ai.webp`),STICO=['chat','layer','pen','doc','tool','key'];
+$('#stg').innerHTML=STAGES.map((s,i)=>`<article class="zz${i%2?' rev':''}" style="--i:${i}"><div class="zimg"><img src="${STIMG[i]}" alt="${esc(s[0])} stage" loading="lazy" onerror="this.onerror=null;this.src='img/${s[1]}.webp'"><span class="zn">0${i+1}</span><span class="zg" aria-hidden="true"><i class="zc tl"></i><i class="zc tr"></i><i class="zc bl"></i><i class="zc br"></i><span class="zring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" class="rb"/><circle cx="32" cy="32" r="28" class="rf" style="--p:${((i+1)/STAGES.length).toFixed(3)}"/></svg><svg class="zico" viewBox="0 0 24 24">${IC[STICO[i]]}</svg></span><span class="zchip"><b>${esc(s[0])}</b><span class="zdots">${STAGES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>Step 0${i+1} of 0${STAGES.length}</small></span><span class="zscan"></span></span></div><div class="ztxt"><span class="zbig" aria-hidden="true">0${i+1}</span><h3>${esc(s[0])}</h3><div class="sub">${esc(s[2])}</div><ul>${s[3].map(([ic,t])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>${esc(t)}</li>`).join('')}</ul></div><span class="zstep">${i+1} / ${STAGES.length}</span></article>`).join('');
+{const zzo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');zzo.unobserve(e.target)}}),{threshold:.3});$$('#stg .zz').forEach(z=>zzo.observe(z))}
 const mt=m=>`<div class="mt"><img src="img/${m[0]}.webp" alt="" loading="lazy"><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div></div>`;
 const half=Math.ceil(MATS.length/2),wx='<div class="mt text"><div><b>Wood X Studio</b><span>Our wood &amp; surface partner, with 30+ years of experience</span></div></div>';
 const r1=MATS.slice(0,half).map(mt).join('')+wx,r2=MATS.slice(half).map(mt).join('')+MATS.slice(0,2).map(mt).join('');
