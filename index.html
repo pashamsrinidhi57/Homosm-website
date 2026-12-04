@@ -575,6 +575,107 @@ section[id]{scroll-margin-top:var(--hh)}
 @keyframes zscan{0%{top:-30%;opacity:0}15%{opacity:1}100%{top:100%;opacity:0}}
 @media(max-width:820px){.zring{width:54px;height:54px;top:14px;right:14px}.zchip{left:14px;bottom:14px;padding:9px 12px}.zchip b{font-size:15px}.zc{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.zz .zring .rf{stroke-dashoffset:calc(176 * (1 - var(--p)));transition:none}.zscan{display:none}}
+/* kitchen visualizer */
+.kvwrap{padding:0 clamp(12px,2vw,28px) clamp(30px,4vw,56px)}
+.kv{--kvb:#0f0e0d;--kvp:#171513;--kvl:#ffffff14;--kvt:#f3efe8;--kvm:#a59d92;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,27vw,400px);gap:0;background:var(--kvb);border-radius:28px;overflow:hidden;color:var(--kvt);box-shadow:0 30px 80px #0000003a;max-width:1680px;margin:0 auto}
+.kv-stage{position:relative;aspect-ratio:16/9;align-self:start;overflow:hidden;background:#1b1a18}
+.kv-stage canvas,.kv-stage .kv-orig{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.kv-stage canvas{opacity:0;transition:opacity .6s cubic-bezier(.3,.6,.2,1)}
+.kv-stage canvas.on{opacity:1}
+.kv-orig{opacity:0;transition:opacity .35s;z-index:2;pointer-events:none}
+.kv-stage.cmp .kv-orig{opacity:1}
+.kv-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,#00000040 100%)}
+.kv-stage .kv-load{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#141312;transition:opacity .6s}
+.kv-stage .kv-load i{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff22;border-top-color:var(--gold);animation:kvspin 1s linear infinite}
+.kv-stage.ready .kv-load{opacity:0;pointer-events:none}
+@keyframes kvspin{to{transform:rotate(360deg)}}
+.kv-hud{position:absolute;z-index:5;display:flex;align-items:center;gap:8px}
+.kv-tl{left:18px;top:18px;flex-direction:column;align-items:flex-start;gap:6px}
+.kv-tr{right:18px;top:18px}
+.kv-bl{left:18px;bottom:18px}
+.kv-br{right:18px;bottom:18px}
+.kv-tag{display:inline-flex;align-items:center;gap:8px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#0f0e0d99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f;padding:7px 12px;border-radius:999px}
+.kv-tag b{width:7px;height:7px;border-radius:50%;background:#5ad18a;box-shadow:0 0 0 0 #5ad18a88;animation:kvpulse 2s infinite}
+@keyframes kvpulse{70%{box-shadow:0 0 0 8px #5ad18a00}100%{box-shadow:0 0 0 0 #5ad18a00}}
+.kv-spec{font:500 13px/1.35 var(--sans);color:#fff;background:#0f0e0d8c;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1a;padding:8px 12px;border-radius:12px;max-width:min(52vw,520px);transition:opacity .3s}
+.kv-seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;background:#0f0e0d99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #ffffff1f}
+.kv-seg button{appearance:none;border:0;background:transparent;color:#d8d2c8;font:600 12.5px var(--sans);padding:8px 13px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .3s,color .3s}
+.kv-seg button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-seg button[aria-pressed="true"]{background:var(--gold);color:#121212}
+.kv-seg button:focus-visible,.kv-btn:focus-visible,.kv-sw:focus-visible,.kv-card:focus-visible,.kv-tab:focus-visible,.kv-look:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.kv-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff26;background:#0f0e0d99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:600 12.5px var(--sans);padding:9px 14px;border-radius:999px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;transition:background .3s}
+.kv-btn:hover{background:#0f0e0dd0}
+.kv-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kv-looks{grid-column:1;display:flex;gap:10px;padding:14px 18px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--kvl);background:#121110}
+.kv-looks::-webkit-scrollbar{display:none}
+.kv-looks span{flex:none;align-self:center;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kvm);margin-right:4px}
+.kv-look{flex:none;appearance:none;display:flex;align-items:center;gap:10px;border:1px solid var(--kvl);background:#1a1816;color:var(--kvt);border-radius:14px;padding:6px 14px 6px 6px;font:600 13px var(--sans);cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.kv-look:hover{transform:translateY(-2px);border-color:#ffffff33}
+.kv-look[aria-pressed="true"]{border-color:var(--gold);background:#231d14}
+.kv-look i{display:flex;width:44px;height:30px;border-radius:9px;overflow:hidden;flex:none}
+.kv-look i s{flex:1;background-size:cover;background-position:center}
+.kv-panel{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;background:var(--kvp);border-left:1px solid var(--kvl);min-height:0;max-height:100%}
+.kv-ph{padding:22px 22px 0}
+.kv-ph small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kv-ph h3{font:700 22px/1.2 var(--serif);margin:8px 0 4px;color:#fff}
+.kv-ph p{font-size:13.5px;line-height:1.5;color:var(--kvm);margin:0}
+.kv-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 22px 0;padding:4px;background:#0f0e0d;border-radius:14px;border:1px solid var(--kvl)}
+.kv-tab{appearance:none;border:0;background:transparent;color:var(--kvm);font:600 12px var(--sans);padding:9px 4px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .3s,color .3s}
+.kv-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kv-tab[aria-selected="true"]{background:#26211a;color:#fff}
+.kv-tab[aria-selected="true"] svg{stroke:var(--gold)}
+.kv-body{flex:1;min-height:0;overflow-y:auto;padding:6px 22px 18px;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
+.kv-pane{display:none;animation:kvin .45s cubic-bezier(.2,.7,.1,1)}
+.kv-pane.on{display:block}
+@keyframes kvin{from{opacity:0;transform:translateY(8px)}}
+.kv-h{display:flex;justify-content:space-between;align-items:baseline;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kvm);margin:18px 0 10px}
+.kv-h em{font-style:normal;letter-spacing:0;text-transform:none;font-size:13px;color:#fff}
+.kv-sws{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}
+.kv-sw{appearance:none;position:relative;aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #ffffff26,0 4px 10px #0006;transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.kv-sw:hover{transform:scale(1.08)}
+.kv-sw[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #ffffff40,0 0 0 2px var(--kvp),0 0 0 4px var(--gold)}
+.kv-sw.add{background:conic-gradient(#e06b5a,#e0b45a,#8fb36b,#5a9de0,#a35ae0,#e06b5a);display:grid;place-items:center}
+.kv-sw.add input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
+.kv-sw.add svg{width:16px;height:16px;stroke:#fff;stroke-width:2.4;fill:none;filter:drop-shadow(0 1px 2px #0008)}
+.kv-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kv-card{appearance:none;text-align:left;border:1px solid var(--kvl);background:#1d1b18;color:var(--kvt);border-radius:14px;padding:6px;cursor:pointer;transition:border-color .3s,transform .3s}
+.kv-card:hover{transform:translateY(-2px);border-color:#ffffff30}
+.kv-card[aria-pressed="true"]{border-color:var(--gold);background:#231d14}
+.kv-card i{display:block;height:58px;border-radius:9px;background:var(--c);background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px #ffffff14}
+.kv-card b{display:block;font:600 13px var(--sans);margin:8px 4px 1px}
+.kv-card small{display:block;font-size:11.5px;color:var(--kvm);margin:0 4px 3px}
+.kv-segp{display:flex;padding:4px;gap:4px;border-radius:12px;background:#0f0e0d;border:1px solid var(--kvl)}
+.kv-segp button{flex:1;appearance:none;border:0;background:transparent;color:var(--kvm);font:600 12.5px var(--sans);padding:9px 6px;border-radius:9px;cursor:pointer;transition:background .3s,color .3s}
+.kv-segp button[aria-pressed="true"]{background:#2a241b;color:#fff;box-shadow:inset 0 0 0 1px #fcb04055}
+.kv-range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;margin-top:4px}
+.kv-range input{grid-column:1/-1;width:100%;appearance:none;-webkit-appearance:none;height:6px;border-radius:9px;background:var(--trk,linear-gradient(90deg,#ffb36b,#fff4e0,#cfe0ff));outline:none;margin:6px 0}
+.kv-range input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 2px 8px #0008;cursor:pointer}
+.kv-range input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold);cursor:pointer}
+.kv-range label{font-size:13px;color:var(--kvt)}
+.kv-range output{font:600 13px var(--sans);color:var(--gold)}
+.kv-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--kvl);font-size:13.5px}
+.kv-tg:last-child{border-bottom:0}
+.kv-tg span small{display:block;color:var(--kvm);font-size:11.5px;margin-top:2px}
+.kv-sw2{appearance:none;flex:none;width:44px;height:26px;border-radius:99px;border:0;background:#3a352e;position:relative;cursor:pointer;transition:background .3s}
+.kv-sw2::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.kv-sw2[aria-checked="true"]{background:var(--gold)}
+.kv-sw2[aria-checked="true"]::after{transform:translateX(18px)}
+.kv-sum{border-top:1px solid var(--kvl);padding:14px 22px 20px;background:#141210}
+.kv-sum ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px}
+.kv-sum li{font-size:12px;color:var(--kvm);display:flex;flex-direction:column;min-width:0}
+.kv-sum li{font-size:11px}.kv-sum li b{font:600 12px var(--sans);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv-sum .pill{width:100%;background:var(--gold);color:#121212}
+.kv-sum .pill:hover{transform:translateY(-2px)}
+.kv-sum .kv-row{display:flex;gap:8px}
+.kv-sum .kv-row .kv-btn{background:#1f1c18;flex:none}
+.kvstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1680px;margin:16px auto 0}
+.kvstats div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:16px 10px;text-align:center}
+.kvstats b{display:block;font:700 clamp(24px,2.4vw,34px)/1 var(--serif);color:var(--ink)}
+.kvstats span{display:block;margin-top:6px;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:1100px){.kv{grid-template-columns:1fr}.kv-panel{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--kvl);max-height:none}.kv-body{overflow:visible}.kv-looks{grid-column:1}.kv-sws{grid-template-columns:repeat(8,1fr)}.kv-cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.kv{border-radius:20px}.kv-stage{aspect-ratio:4/3}.kv-stage canvas,.kv-stage .kv-orig{object-position:50% 50%}.kv-hud{gap:6px}.kv-tl{left:10px;top:10px}.kv-tr{right:10px;top:auto;bottom:10px}.kv-bl{left:10px;bottom:10px}.kv-br{display:none}.kv-spec{display:none}.kv-seg button{padding:7px 9px;font-size:11.5px}.kv-seg button span{display:none}.kv-ph{padding:18px 16px 0}.kv-tabs{margin:14px 16px 0}.kv-body{padding:4px 16px 16px}.kv-sum{padding:14px 16px 18px}.kv-sws{grid-template-columns:repeat(6,1fr)}.kv-cards{grid-template-columns:repeat(2,1fr)}.kvstats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.kv-stage canvas,.kv-pane{transition:none;animation:none}}
+@media(min-width:1101px){.kv-panel{height:0;min-height:100%}}
 </style>
 </head>
 <body>
@@ -641,33 +742,78 @@ section[id]{scroll-margin-top:var(--hh)}
       <p>HOMASM delivers high-end interior fit-outs through structured execution, refined craftsmanship and an uncompromising commitment to timelines. One dedicated team carries your home from material coordination to final handover.</p>
     </div>
   </div>
-  <div class="frame-wrap" id="frameWrap">
-    <div class="frame">
-      <div class="box build" id="fbox">
-        <div class="bside">
-          <span class="chip">Watch a kitchen come together</span>
-          <div class="bcount" id="bcount">Step 1 of 7</div>
-          <h3 class="btitle" id="btitle">Floor tiles laid</h3>
-          <p class="bdesc" id="bdesc">Every home starts from a clear plan. First, the floor goes down.</p>
-          <ol class="bsteps" id="bsteps"></ol>
-          <div class="stats">
-            <div class="stat"><b data-count="20">0+</b><span>Years of execution</span></div>
-            <div class="stat"><b data-count="80">0+</b><span>Homes delivered</span></div>
-            <div class="stat"><b data-count="40">0+</b><span>Skilled specialists</span></div>
-            <div class="stat"><b data-count="60">0+</b><span>Vendor partners</span></div>
-          </div>
-
-        </div>
-        <div class="bstage-wrap">
-          <div class="bstage" id="bstage" role="img" aria-label="A modular kitchen being assembled piece by piece: floor, wall finishes, base cabinets, wall cabinets, refrigerator, accessories and lights">
-            <img class="bl draw" src="img/build/base-drawing.webp" alt="">
-            <div class="layers" id="blayers"></div>
-            <img class="bl fin" id="bfin" src="img/build/final.webp" alt="">
-            <div class="glows" id="bglows"></div>
-            <span class="bbadge" id="bbadge">Plan</span>
-          </div>
-        </div>
+  <div class="kvwrap">
+    <div class="kv rv" id="kv">
+      <div class="kv-stage" id="kvStage">
+        <img class="kv-orig" src="img/kviz/base.webp" alt="" aria-hidden="true">
+        <canvas id="kvA" aria-hidden="true"></canvas><canvas id="kvB" aria-hidden="true"></canvas>
+        <div class="kv-load" aria-hidden="true"><i></i></div>
+        <div class="kv-hud kv-tl"><span class="kv-tag"><b></b>Live preview</span><span class="kv-spec" id="kvSpec" aria-live="polite"></span></div>
+        <div class="kv-hud kv-tr"><div class="kv-seg" role="group" aria-label="Time of day" id="kvMode">
+          <button type="button" data-v="day" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Day</span></button>
+          <button type="button" data-v="eve" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0M12 3v6M4.2 10.2l1.4 1.4M18.4 11.6l1.4-1.4M2 18h2M20 18h2M8 6l4-3 4 3"/></svg><span>Evening</span></button>
+          <button type="button" data-v="night" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Night</span></button>
+        </div></div>
+        <div class="kv-hud kv-bl"><button type="button" class="kv-btn" id="kvCmp" aria-label="Hold to compare with the original kitchen"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l-3 5 3 5M19 7l3 5-3 5"/></svg>Hold to compare</button></div>
+        <div class="kv-hud kv-br"><button type="button" class="kv-btn" id="kvReset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Reset</button></div>
       </div>
+      <div class="kv-looks" id="kvLooks" role="group" aria-label="Curated looks"><span>Curated looks</span></div>
+      <aside class="kv-panel" aria-label="Customise your kitchen">
+        <div class="kv-ph"><small>Kitchen studio</small><h3>Design your kitchen</h3><p>Change colours, finishes, stone and lighting. Every change updates the same kitchen instantly.</p></div>
+        <div class="kv-tabs" role="tablist" id="kvTabs">
+          <button type="button" class="kv-tab" role="tab" aria-selected="true" aria-controls="kvP0" id="kvT0"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg>Cabinets</button>
+          <button type="button" class="kv-tab" role="tab" aria-selected="false" aria-controls="kvP1" id="kvT1"><svg viewBox="0 0 24 24"><path d="M2 10h20v4H2zM4 14v7M20 14v7"/></svg>Counter</button>
+          <button type="button" class="kv-tab" role="tab" aria-selected="false" aria-controls="kvP2" id="kvT2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg>Backsplash</button>
+          <button type="button" class="kv-tab" role="tab" aria-selected="false" aria-controls="kvP3" id="kvT3"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Lighting</button>
+        </div>
+        <div class="kv-body">
+          <div class="kv-pane on" role="tabpanel" id="kvP0" aria-labelledby="kvT0">
+            <div class="kv-h">Apply to</div>
+            <div class="kv-segp" id="kvPart" role="group" aria-label="Which cabinets to change">
+              <button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="upper" aria-pressed="false">Wall</button><button type="button" data-v="base" aria-pressed="false">Base</button><button type="button" data-v="tall" aria-pressed="false">Tall</button>
+            </div>
+            <div class="kv-h">Colour <em id="kvColName"></em></div>
+            <div class="kv-sws" id="kvCols" role="group" aria-label="Cabinet colours"></div>
+            <div class="kv-h">Wood veneers</div>
+            <div class="kv-sws" id="kvWoods" role="group" aria-label="Wood veneers"></div>
+            <div class="kv-h">Finish</div>
+            <div class="kv-segp" id="kvFin" role="group" aria-label="Cabinet finish">
+              <button type="button" data-v="matte" aria-pressed="false">Matte</button><button type="button" data-v="satin" aria-pressed="true">Satin</button><button type="button" data-v="gloss" aria-pressed="false">High gloss</button>
+            </div>
+          </div>
+          <div class="kv-pane" role="tabpanel" id="kvP1" aria-labelledby="kvT1" hidden>
+            <div class="kv-h">Countertop stone</div>
+            <div class="kv-cards" id="kvCtr" role="group" aria-label="Countertops"></div>
+          </div>
+          <div class="kv-pane" role="tabpanel" id="kvP2" aria-labelledby="kvT2" hidden>
+            <div class="kv-h">Backsplash</div>
+            <div class="kv-cards" id="kvBsp" role="group" aria-label="Backsplash finishes"></div>
+          </div>
+          <div class="kv-pane" role="tabpanel" id="kvP3" aria-labelledby="kvT3" hidden>
+            <div class="kv-h">Time of day</div>
+            <div class="kv-segp" id="kvMode2" role="group" aria-label="Time of day"><button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="eve" aria-pressed="false">Evening</button><button type="button" data-v="night" aria-pressed="false">Night</button></div>
+            <div class="kv-h">Light colour</div>
+            <div class="kv-segp" id="kvTempP" role="group" aria-label="Light colour"><button type="button" data-v="2700" aria-pressed="false">Warm</button><button type="button" data-v="4000" aria-pressed="true">Neutral</button><button type="button" data-v="6000" aria-pressed="false">Cool</button></div>
+            <div class="kv-range"><label for="kvTemp">Colour temperature</label><output id="kvTempO">4000K</output><input type="range" id="kvTemp" min="2200" max="6500" step="100" value="4000"></div>
+            <div class="kv-range"><label for="kvBri">Brightness</label><output id="kvBriO">100%</output><input type="range" id="kvBri" min="60" max="130" step="1" value="100" style="--trk:linear-gradient(90deg,#3a352e,#fff4e0)"></div>
+            <div class="kv-range"><label for="kvLed">Accent light strength</label><output id="kvLedO">70%</output><input type="range" id="kvLed" min="0" max="100" step="1" value="70" style="--trk:linear-gradient(90deg,#3a352e,var(--gold))"></div>
+            <div class="kv-h">Accent lights</div>
+            <div class="kv-tg"><span>Under-cabinet LED<small>Washes the backsplash and counter</small></span><button type="button" class="kv-sw2" role="switch" aria-checked="true" data-k="under" aria-label="Under-cabinet LED"></button></div>
+            <div class="kv-tg"><span>Cove light<small>Glow above the wall units</small></span><button type="button" class="kv-sw2" role="switch" aria-checked="true" data-k="cove" aria-label="Cove light"></button></div>
+            <div class="kv-tg"><span>Plinth glow<small>Soft light at floor level</small></span><button type="button" class="kv-sw2" role="switch" aria-checked="false" data-k="plin" aria-label="Plinth glow"></button></div>
+          </div>
+        </div>
+        <div class="kv-sum">
+          <ul id="kvSum"></ul>
+          <div class="kv-row"><a class="pill" href="#contact" data-go>Get a quote for this look</a></div>
+        </div>
+      </aside>
+    </div>
+    <div class="kvstats">
+      <div><b data-count="20">0+</b><span>Years of execution</span></div>
+      <div><b data-count="80">0+</b><span>Homes delivered</span></div>
+      <div><b data-count="40">0+</b><span>Skilled specialists</span></div>
+      <div><b data-count="60">0+</b><span>Vendor partners</span></div>
     </div>
   </div>
 </section>
@@ -896,40 +1042,127 @@ rio.observe($('.fword'));
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>1?([...el.parentElement.children].indexOf(el)%4)*90:0)+'ms';rio.observe(el)});
 const count=el=>{const n=+el.dataset.count,t0=performance.now();if(RM){el.textContent=n+'+';return}const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+'+';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 
-/* ---------- kitchen build-up: each part of the kitchen places itself as you scroll ---------- */
-{const BS=1506,BH=1340;
- const PARTS=[
-  {k:'floor',bb:[120,1128,1101,1340],t:'Floor tiles laid',d:'Every home starts from a clear plan. First, the floor goes down, tile by tile.',s:'Floor'},
-  {k:'finish',bb:[128,252,1041,909],t:'Wall finishes',d:'The fluted panel goes up and the backsplash tiles follow, wiped clean and aligned.',s:'Wall finishes'},
-  {k:'base',bb:[124,824,1029,1299],t:'Base cabinets fitted',d:'Wood-finish base units and the countertop are set level, square and secure.',s:'Base cabinets'},
-  {k:'upper',bb:[124,40,1506,841],t:'Wall cabinets & tall unit',d:'Upper units with glass shutters drop in, with the tall unit beside the window.',s:'Wall cabinets'},
-  {k:'fridge',bb:[1012,364,1421,1340],t:'Appliances placed',d:'Appliances slide into spaces planned for them from the very first drawing.',s:'Appliances'},
-  {k:'style',bb:[168,632,789,893],t:'Ready for cooking',d:'Hob, rail, utensils and the everyday things that make it yours.',s:'Accessories'},
-  {k:null,t:'Lights on. Welcome home.',d:'Walls finished, lights switched on — handed over on time, exactly as planned.',s:'Lights & handover'}];
- const N=PARTS.length,layers=$('#blayers'),fin=$('#bfin'),glows=$('#bglows');
- layers.innerHTML=PARTS.filter(p=>p.k).map(p=>`<img data-k="${p.k}" src="img/build/${p.k}.webp" alt="" style="left:${p.bb[0]/BS*100}%;top:${p.bb[1]/BH*100}%;width:${(p.bb[2]-p.bb[0])/BS*100}%;height:${(p.bb[3]-p.bb[1])/BH*100}%">`).join('');
- const imgs={};$$('img',layers).forEach(i=>imgs[i.dataset.k]=i);
- glows.innerHTML=[[155,22],[270,63],[375,22],[495,63],[290,122],[470,122]].map(([x,y])=>`<i style="left:${x/753*100}%;top:${y/670*100}%"></i>`).join('')+`<b style="left:23%;top:46%;width:14%"></b><b style="left:62%;top:30%;width:7%"></b>`;
- $('#bsteps').innerHTML=PARTS.map((p,i)=>`<li><i>${i+1}</i>${esc(p.s)}</li>`).join('');
- const lis=$$('#bsteps li'),bt=$('#btitle'),bd=$('#bdesc'),bc=$('#bcount'),bb=$('#bbadge');
- const wrap=$('#frameWrap'),stats=$$('#frameWrap .stat');const counted=new Set();let last=-1;
- const ez=t=>1-Math.pow(1-t,3);
- const fx={
-  floor:(t,el)=>{el.style.clipPath=`inset(${((1-t)*100).toFixed(1)}% 0 0 0)`;el.style.opacity=Math.min(1,t*3)},
-  finish:(t,el)=>{el.style.clipPath=`inset(0 ${((1-t)*100).toFixed(1)}% 0 0)`;el.style.opacity=Math.min(1,t*3)},
-  base:(t,el)=>{el.style.transform=`translateY(${((1-t)*18).toFixed(2)}%)`;el.style.opacity=t},
-  upper:(t,el)=>{el.style.transform=`translateY(${(-(1-t)*14).toFixed(2)}%)`;el.style.opacity=t},
-  fridge:(t,el)=>{el.style.transform=`translateX(${((1-t)*55).toFixed(2)}%)`;el.style.opacity=t},
-  style:(t,el)=>{el.style.transform=`scale(${(.9+.1*t).toFixed(3)})`;el.style.opacity=t}};
- const upd=()=>{const r=wrap.getBoundingClientRect(),p=clamp(-r.top/(wrap.offsetHeight-innerHeight));
-  const seg=1/(N+.4);
-  PARTS.forEach((pt,i)=>{const t=RM?(p>=i*seg?1:0):ez(clamp((p-i*seg)/(seg*.75)));
-   if(pt.k)fx[pt.k](t,imgs[pt.k]);else{fin.style.opacity=t;glows.style.opacity=t;layers.style.filter=`brightness(${(.86+.14*t).toFixed(3)}) saturate(${(.9+.1*t).toFixed(3)})`}});
-  const a=Math.min(N-1,Math.floor(p/seg));
-  if(a!==last){last=a;const pt=PARTS[a];bt.textContent=pt.t;bd.textContent=pt.d;bc.textContent=`Step ${a+1} of ${N}`;bb.textContent=p<.02?'Plan':pt.s;lis.forEach((l,i)=>{l.classList.toggle('done',i<a||(i===a&&a===N-1&&p>.97));l.classList.toggle('now',i===a)})}
-  if(p<.02)bb.textContent='Plan';
-  stats.forEach((s,j)=>{const on=r.top<innerHeight*.6;s.classList.toggle('on',on);if(on&&!counted.has(j)){counted.add(j);count(s.querySelector('b'))}})};
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
+/* ---------- kitchen visualizer: recolour one fixed kitchen photo by region, relight it ---------- */
+{const root=$('#kv');if(root){
+ const SW=1536,SH=864,P='img/kviz/',REF={cab:172.9,ctr:205.2,bsp:162.3};
+ const COLS=[['Alabaster','#ece8df'],['Greige','#cdc3b4'],['Mushroom','#a99b8b'],['Sage','#9aa38b'],['Olive','#6c6c50'],['Forest','#2f3e34'],['Midnight','#1f2939'],['Charcoal','#34353a'],['Clay','#b26f57'],['Marigold','#e3a63f'],['Blush','#d9b5a6'],['Ink black','#18181a']];
+ const WOODS=[['Natural oak','oak'],['Smoked oak','smoked'],['Walnut','walnut']];
+ const CTRS=[['Calacatta Gold','Italian marble','calacatta',.5],['Nero Marquina','Black marble','nero',.5],['Pure White','Quartz','quartz',1],['Travertine','Honed stone','travertine',.55],['Concrete','Micro-cement','concrete',1],['Absolute Black','Granite','granite',1]];
+ const BSPS=[['Match counter','Book-matched slab','match',0],['Calacatta slab','Full-height marble','calacatta',.62],['Sage zellige','Handmade tile','zellige',.42],['White subway','Gloss metro tile','subway',.62],['Fluted panel','Ribbed stone','fluted',1],['Charcoal slate','Stacked strip','slate',.8],['Travertine','Honed slab','travertine',.7]];
+ const LOOKS=[
+  {n:'Sage & Calacatta',cab:{upper:['c','#9aa38b'],base:['c','#9aa38b'],tall:['c','#9aa38b']},fin:'satin',ctr:'calacatta',bsp:'calacatta',mode:'day',temp:3800},
+  {n:'Midnight & Nero',cab:{upper:['c','#1f2939'],base:['c','#1f2939'],tall:['c','#1f2939']},fin:'matte',ctr:'nero',bsp:'match',mode:'night',temp:2700},
+  {n:'Walnut & Travertine',cab:{upper:['c','#ece8df'],base:['w','walnut'],tall:['w','walnut']},fin:'satin',ctr:'travertine',bsp:'travertine',mode:'eve',temp:3000},
+  {n:'Alabaster & Zellige',cab:{upper:['c','#ece8df'],base:['c','#ece8df'],tall:['c','#ece8df']},fin:'gloss',ctr:'quartz',bsp:'zellige',mode:'day',temp:4500},
+  {n:'Forest & Oak',cab:{upper:['w','oak'],base:['c','#2f3e34'],tall:['c','#2f3e34']},fin:'matte',ctr:'quartz',bsp:'subway',mode:'eve',temp:3000},
+  {n:'Charcoal & Concrete',cab:{upper:['c','#34353a'],base:['c','#34353a'],tall:['w','smoked']},fin:'matte',ctr:'concrete',bsp:'slate',mode:'night',temp:3200}];
+ const DEF=LOOKS[0];
+ const S={cab:JSON.parse(JSON.stringify(DEF.cab)),fin:DEF.fin,ctr:DEF.ctr,bsp:DEF.bsp,mode:DEF.mode,temp:DEF.temp,bri:100,led:70,under:true,cove:true,plin:false,part:'all',look:0};
+ const stage=$('#kvStage'),cvs=[$('#kvA'),$('#kvB')];let front=0;
+ const img=src=>new Promise((res,rej)=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=rej;i.src=src});
+ const texCache={},texImg={};
+ const loadTex=k=>texImg[k]||(texImg[k]=img(P+'tex/'+k+'.webp'));
+ let RW=0,RH=0,BASE,LUM,MU,MB,MT,MC,MS,LU,LC,LP,SHEEN,ready=false;
+ const pix=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return x.getImageData(0,0,w,h).data};
+ const texData=async(k,sc,rot)=>{const key=k+'|'+sc+'|'+rot+'|'+RW;if(texCache[key])return texCache[key];const im=await loadTex(k);
+  const c=document.createElement('canvas');c.width=RW;c.height=RH;const x=c.getContext('2d',{willReadFrequently:true});const pt=x.createPattern(im,'repeat');const f=RW/SW*sc;
+  pt.setTransform(rot?new DOMMatrix().rotate(90).scale(f):new DOMMatrix().scale(f));x.fillStyle=pt;x.fillRect(0,0,RW,RH);return texCache[key]=x.getImageData(0,0,RW,RH).data};
+ const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const kelvin=k=>{const t=k/100;let r,g,b;r=t<=66?255:329.7*Math.pow(t-60,-.1332);g=t<=66?99.47*Math.log(t)-161.12:288.12*Math.pow(t-60,-.0755);b=t>=66?255:t<=19?0:138.52*Math.log(t-10)-305.04;
+  return [r,g,b].map(v=>Math.max(0,Math.min(255,v))/255)};
+ const setup=async()=>{const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);RW=Math.max(768,Math.min(SW,Math.round(Math.max(r.width,r.height*16/9)*d/64)*64));RH=Math.round(RW*SH/SW);
+  const [b,mc,ms,lt]=await Promise.all([img(P+'base.webp'),img(P+'mask-cab.png'),img(P+'mask-surf.png'),img(P+'lights.png')]);
+  const n=RW*RH;BASE=pix(b,RW,RH);const a=pix(mc,RW,RH),s=pix(ms,RW,RH),l=pix(lt,RW,RH);
+  LUM=new Float32Array(n);MU=new Uint8Array(n);MB=new Uint8Array(n);MT=new Uint8Array(n);MC=new Uint8Array(n);MS=new Uint8Array(n);LU=new Float32Array(n);LC=new Float32Array(n);LP=new Float32Array(n);SHEEN=new Float32Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4){LUM[i]=BASE[j]*.299+BASE[j+1]*.587+BASE[j+2]*.114;MU[i]=a[j];MB[i]=a[j+1];MT[i]=a[j+2];MC[i]=s[j];MS[i]=s[j+1];LU[i]=l[j]/255;LC[i]=l[j+1]/255;LP[i]=l[j+2]/255;
+   const x=(i%RW)/RW*SW,y=(i/RW|0)/RH*SH,u=((x*.55+y)%300)/300;SHEEN[i]=Math.max(0,Math.sin(u*Math.PI*2))**6*.9+Math.max(0,Math.sin((u+.18)*Math.PI*2))**14*.6}
+  cvs.forEach(c=>{c.width=RW;c.height=RH})};
+ // finish response curves
+ const FIN={matte:{k:.8,sp:0,gl:0},satin:{k:1,sp:.45,gl:.035},gloss:{k:1.18,sp:1.1,gl:.12}};
+ let busy=false,again=false;
+ const render=async()=>{if(!ready)return;if(busy){again=true;return}busy=true;
+  try{
+  const gs=['upper','base','tall'],src={};
+  for(const g of gs){const [t,v]=S.cab[g];src[g]=t==='w'?{tex:await texData(v,.62,1)}:{col:hex(v)}}
+  const C=CTRS.find(c=>c[2]===S.ctr),ctr=await texData(C[2],C[3],0);
+  const B=BSPS.find(c=>c[2]===S.bsp),bsp=B[2]==='match'?await texData(C[2],C[3]*1.6,0):await texData(B[2],B[3],0);
+  const ms=[MU,MB,MT],f=FIN[S.fin],n=RW*RH,out=new ImageData(RW,RH),o=out.data;
+  // light rig
+  const lc=kelvin(S.temp),br=S.bri/100,led=S.led/100;
+  const MODE={day:{a:[1,1,1],m:1,l:.28},eve:{a:[.66,.6,.55],m:1,l:1},night:{a:[.2,.22,.29],m:1,l:1.65}}[S.mode];
+  const dayTint=S.mode==='day'?lc.map(v=>.82+.18*v/Math.max(...lc)):[1,1,1];
+  const amb=MODE.a.map((v,k)=>v*br*dayTint[k]*(S.mode==='day'?1.03:1));
+  const lk=led*MODE.l*br,lr=lc[0]*lk,lg=lc[1]*lk,lb=lc[2]*lk,uOn=S.under?1:0,cOn=S.cove?1:0,pOn=S.plin?1:0;
+  for(let i=0,j=0;i<n;i++,j+=4){let r=BASE[j],g=BASE[j+1],b=BASE[j+2];const L=LUM[i];
+   for(let k=0;k<3;k++){const m=ms[k][i];if(!m)continue;const w=m/255,sc=src[gs[k]];
+    let s=L/REF.cab;s=1+(s-1)*f.k;if(s<0)s=0;const sp=(s>1.02?(s-1.02)*f.sp:0)*255+SHEEN[i]*f.gl*255;
+    let ar,ag,ab;if(sc.tex){ar=sc.tex[j];ag=sc.tex[j+1];ab=sc.tex[j+2]}else{ar=sc.col[0];ag=sc.col[1];ab=sc.col[2]}
+    r+=(ar*s+sp-r)*w;g+=(ag*s+sp-g)*w;b+=(ab*s+sp-b)*w}
+   let m=MC[i];if(m){const w=m/255,s=L/REF.ctr,sp=s>1.06?(s-1.06)*120:0;r+=(ctr[j]*s+sp-r)*w;g+=(ctr[j+1]*s+sp-g)*w;b+=(ctr[j+2]*s+sp-b)*w}
+   m=MS[i];if(m){const w=m/255,s=L/REF.bsp;r+=(bsp[j]*s-r)*w;g+=(bsp[j+1]*s-g)*w;b+=(bsp[j+2]*s-b)*w}
+   let e=LU[i]*uOn*1.15+LC[i]*cOn*.9+LP[i]*pOn*1.1;if(!(MU[i]|MB[i]|MT[i]|MC[i]|MS[i]))e*=.5;
+   r*=amb[0]+e*lr;g*=amb[1]+e*lg;b*=amb[2]+e*lb;
+   o[j]=r>235?235+(r-235)*.3:r;o[j+1]=g>235?235+(g-235)*.3:g;o[j+2]=b>235?235+(b-235)*.3:b;o[j+3]=255}
+  const back=cvs[1-front];back.getContext('2d').putImageData(out,0,0);back.classList.add('on');cvs[front].classList.remove('on');front=1-front;
+  }finally{busy=false;if(again){again=false;requestAnimationFrame(render)}}};
+ let q=0;const schedule=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{render();ui()})};
+ // ---- UI ----
+ const press=(wrap,v,attr='data-v')=>$$('button',wrap).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(v))));
+ const nameOf=([t,v])=>t==='w'?WOODS.find(w=>w[1]===v)[0]:(COLS.find(c=>c[1]===v)||['Custom'])[0];
+ const colsEl=$('#kvCols'),woodsEl=$('#kvWoods');
+ colsEl.innerHTML=COLS.map(([n,c])=>`<button type="button" class="kv-sw" style="--c:${c}" data-c="${c}" aria-label="${n}" title="${n}" aria-pressed="false"></button>`).join('')+`<label class="kv-sw add" title="Custom colour"><input type="color" id="kvPick" value="#9aa38b" aria-label="Pick a custom colour"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label>`;
+ woodsEl.innerHTML=WOODS.map(([n,k])=>`<button type="button" class="kv-sw" style="--c:url(${P}tex/${k}.webp)" data-w="${k}" aria-label="${n}" title="${n}" aria-pressed="false"></button>`).join('');
+ $('#kvCtr').innerHTML=CTRS.map(([n,s,k])=>`<button type="button" class="kv-card" data-v="${k}" aria-pressed="false"><i style="--c:url(${P}tex/${k}.webp)"></i><b>${n}</b><small>${s}</small></button>`).join('');
+ $('#kvBsp').innerHTML=BSPS.map(([n,s,k])=>`<button type="button" class="kv-card" data-v="${k}" aria-pressed="false"><i style="--c:${k==='match'?'linear-gradient(135deg,#2a2620,#3b342a)':`url(${P}tex/${k}.webp)`}" ${k==='match'?'data-match':''}></i><b>${n}</b><small>${s}</small></button>`).join('');
+ $('#kvLooks').insertAdjacentHTML('beforeend',LOOKS.map((l,i)=>{const sw=x=>x[0]==='w'?`url(${P}tex/${x[1]}.webp)`:x[1];
+  return `<button type="button" class="kv-look" data-i="${i}" aria-pressed="false"><i><s style="background:${sw(l.cab.base)}"></s><s style="background:url(${P}tex/${l.ctr}.webp) center/cover"></s><s style="background:${l.bsp==='match'?`url(${P}tex/${l.ctr}.webp)`:`url(${P}tex/${l.bsp}.webp)`} center/cover"></s></i>${l.n}</button>`}).join(''));
+ const parts=()=>S.part==='all'?['upper','base','tall']:[S.part];
+ const ui=()=>{const cur=S.cab[parts()[0]];
+  $$('.kv-sw[data-c]',colsEl).forEach(b=>b.setAttribute('aria-pressed',String(cur[0]==='c'&&b.dataset.c===cur[1])));
+  $$('.kv-sw[data-w]',woodsEl).forEach(b=>b.setAttribute('aria-pressed',String(cur[0]==='w'&&b.dataset.w===cur[1])));
+  $('#kvColName').textContent=nameOf(cur);
+  press($('#kvPart'),S.part);press($('#kvFin'),S.fin);press($('#kvCtr'),S.ctr);press($('#kvBsp'),S.bsp);press($('#kvMode'),S.mode);press($('#kvMode2'),S.mode);
+  press($('#kvTempP'),[2700,4000,6000].find(k=>Math.abs(k-S.temp)<350)||'');
+  $$('.kv-look').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===S.look)));
+  const C=CTRS.find(c=>c[2]===S.ctr),B=BSPS.find(c=>c[2]===S.bsp);
+  const m=$('[data-match]');if(m)m.style.setProperty('--c',`url(${P}tex/${C[2]}.webp)`);
+  $('#kvTemp').value=S.temp;$('#kvTempO').textContent=S.temp+'K';$('#kvBri').value=S.bri;$('#kvBriO').textContent=S.bri+'%';$('#kvLed').value=S.led;$('#kvLedO').textContent=S.led+'%';
+  $$('.kv-sw2').forEach(b=>b.setAttribute('aria-checked',String(!!S[b.dataset.k])));
+  const same=S.cab.upper.join()===S.cab.base.join()&&S.cab.base.join()===S.cab.tall.join();
+  const cabTxt=same?nameOf(S.cab.base):[...new Set(['upper','base','tall'].map(k=>nameOf(S.cab[k])))].join(' + ');
+  const finTxt={matte:'Matte',satin:'Satin',gloss:'High gloss'}[S.fin],modeTxt={day:'Day',eve:'Evening',night:'Night'}[S.mode];
+  $('#kvSpec').textContent=`${cabTxt} ${finTxt.toLowerCase()} · ${C[0]} · ${B[2]==='match'?C[0]+' splash':B[0]}`;
+  $('#kvSum').innerHTML=[['Cabinets',cabTxt],['Finish',finTxt],['Countertop',C[0]],['Backsplash',B[2]==='match'?'Match counter':B[0]],['Lighting',`${modeTxt} · ${S.temp}K`],['Accents',[S.under&&'LED',S.cove&&'Cove',S.plin&&'Plinth'].filter(Boolean).join(', ')||'Off']].map(([a,b])=>`<li>${a}<b>${esc(b)}</b></li>`).join('')};
+ const set=(fn)=>{fn();S.look=-1;schedule()};
+ colsEl.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)set(()=>parts().forEach(p=>S.cab[p]=['c',b.dataset.c]))});
+ $('#kvPick').addEventListener('input',e=>set(()=>parts().forEach(p=>S.cab[p]=['c',e.target.value])));
+ woodsEl.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)set(()=>parts().forEach(p=>S.cab[p]=['w',b.dataset.w]))});
+ $('#kvPart').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.part=b.dataset.v;ui()}});
+ $('#kvFin').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.fin=b.dataset.v)});
+ $('#kvCtr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.ctr=b.dataset.v)});
+ $('#kvBsp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.bsp=b.dataset.v)});
+ [$('#kvMode'),$('#kvMode2')].forEach(w=>w.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.mode=b.dataset.v)}));
+ $('#kvTempP').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.temp=+b.dataset.v)});
+ [['#kvTemp','temp'],['#kvBri','bri'],['#kvLed','led']].forEach(([id,k])=>$(id).addEventListener('input',e=>set(()=>S[k]=+e.target.value)));
+ $$('.kv-sw2').forEach(b=>b.addEventListener('click',()=>set(()=>S[b.dataset.k]=!S[b.dataset.k])));
+ $('#kvLooks').addEventListener('click',e=>{const b=e.target.closest('.kv-look');if(!b)return;const l=LOOKS[+b.dataset.i];
+  Object.assign(S,{cab:JSON.parse(JSON.stringify(l.cab)),fin:l.fin,ctr:l.ctr,bsp:l.bsp,mode:l.mode,temp:l.temp,look:+b.dataset.i});schedule()});
+ $('#kvReset').addEventListener('click',()=>{Object.assign(S,{cab:JSON.parse(JSON.stringify(DEF.cab)),fin:DEF.fin,ctr:DEF.ctr,bsp:DEF.bsp,mode:DEF.mode,temp:DEF.temp,bri:100,led:70,under:true,cove:true,plin:false,look:0});schedule()});
+ const tabs=$$('.kv-tab'),panes=$$('.kv-pane');
+ const tab=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(k===i));t.tabIndex=k===i?0:-1});panes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.hidden=k!==i})};
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>tab(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const k=(i+d+tabs.length)%tabs.length;tab(k);tabs[k].focus()}})});
+ const cmp=$('#kvCmp'),on=()=>stage.classList.add('cmp'),off=()=>stage.classList.remove('cmp');
+ cmp.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointerleave','pointercancel','blur'].forEach(ev=>cmp.addEventListener(ev,off));
+ cmp.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();on()}});cmp.addEventListener('keyup',off);
+ // start when near the viewport; warm the default textures first
+ let started=false;const start=async()=>{if(started)return;started=true;
+  try{await setup();await Promise.all(['calacatta','oak','walnut','nero','quartz'].map(loadTex));ready=true;ui();await render();stage.classList.add('ready')}catch(err){stage.classList.add('ready');console.warn('kitchen visualizer',err)}};
+ new IntersectionObserver((en,ob)=>{if(en.some(x=>x.isIntersecting)){ob.disconnect();start()}},{rootMargin:'600px 0px'}).observe(root);
+ let rt=0;addEventListener('resize',()=>{if(!ready)return;clearTimeout(rt);rt=setTimeout(async()=>{const old=RW;const r=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  const nw=Math.max(768,Math.min(SW,Math.round(Math.max(r.width,r.height*16/9)*d/64)*64));if(nw!==old){ready=false;await setup();ready=true;render()}},300)});
+ ui();
+ const st=$$('.kvstats b');const so=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting){so.unobserve(x.target);count(x.target)}})},{threshold:.6});st.forEach(b=>so.observe(b));
+}}
 
 /* ---------- styles: circular 3D carousel (cylinder, rise intro, drift, drag & throw) ---------- */
 {const MORE=[['living-wide','master-bed'],['kitchen-u','tv-wall'],['pooja','foyer'],['living-hero','dining-arch']];
