@@ -1017,7 +1017,7 @@ const menu=$('#menu'),mb=$('#menuBtn');
 const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);mb.setAttribute('aria-expanded',o);if(lenis)o?lenis.stop():lenis.start();if(o)$('#mclose').focus();else mb.focus({preventScroll:true})};
 mb.onclick=()=>setMenu(true);$('#mclose').onclick=()=>setMenu(false);$('#mshade').onclick=()=>setMenu(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();const wasOpen=menu.classList.contains('open');if(wasOpen)setMenu(false);setTimeout(()=>goTo(t.getBoundingClientRect().top+scrollY-($('#top')?$('#top').offsetHeight:0)+1),wasOpen?350:0)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(!a)return;const h=a.getAttribute('href')||'';if(!h.startsWith('#'))return;const t=$(h);if(!t)return;e.preventDefault();const wasOpen=menu.classList.contains('open');if(wasOpen)setMenu(false);setTimeout(()=>goTo(t.getBoundingClientRect().top+scrollY-($('#top')?$('#top').offsetHeight:0)+1),wasOpen?350:0)});
 
 const top=$('#top'),dock=$('#dock');let lastY=0;
 const onScroll=()=>{const y=scrollY;top.classList.toggle('scrolled',y>10);{const hw=$('#heroWrap');top.classList.toggle('ondark',!!hw&&hw.getBoundingClientRect().bottom>top.offsetHeight)}dock.classList.toggle('off',y<innerHeight*.7);lastY=y};
