@@ -676,88 +676,40 @@ section[id]{scroll-margin-top:var(--hh)}
 @media(max-width:640px){.kv{border-radius:20px}.kv-stage{aspect-ratio:4/3}.kv-stage canvas,.kv-stage .kv-orig{object-position:50% 50%}.kv-hud{gap:6px}.kv-tl{left:10px;top:10px}.kv-tr{right:10px;top:auto;bottom:10px}.kv-bl{left:10px;bottom:10px}.kv-br{display:none}.kv-spec{display:none}.kv-seg button{padding:7px 9px;font-size:11.5px}.kv-seg button span{display:none}.kv-ph{padding:18px 16px 0}.kv-tabs{margin:14px 16px 0}.kv-body{padding:4px 16px 16px}.kv-sum{padding:14px 16px 18px}.kv-sws{grid-template-columns:repeat(6,1fr)}.kv-cards{grid-template-columns:repeat(2,1fr)}.kvstats{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.kv-stage canvas,.kv-pane{transition:none;animation:none}}
 @media(min-width:1101px){.kv-panel{height:0;min-height:100%}}
-/* ---------- services page ---------- */
-#shero{padding:calc(var(--hh) + clamp(28px,4vw,56px)) clamp(12px,2vw,28px) clamp(30px,4vw,56px)}
-.sv-head h1{font:700 clamp(40px,5vw,72px)/1.04 var(--serif);letter-spacing:-.02em;margin:0}
-.sv-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.2vw,16px);max-width:1680px;margin:0 auto}
-.sv-card{position:relative;grid-column:span 2;aspect-ratio:4/3.1;border-radius:22px;overflow:hidden;display:block;color:#fff;text-decoration:none;background:#222;isolation:isolate}
-.sv-card:nth-child(n+4){grid-column:span 3;aspect-ratio:16/8.4}
-.sv-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
-.sv-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0a0a0acc);transition:background .6s;z-index:1}
-.sv-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;gap:4px}
-.sv-cap small{font:600 13px var(--sans);letter-spacing:.14em;color:var(--gold)}
-.sv-cap b{font:700 clamp(22px,2vw,30px)/1.15 var(--serif);letter-spacing:-.01em}
-.sv-cap i{font-style:normal;font-size:14.5px;line-height:1.55;color:#e8e2d8;max-width:46ch;display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.7,.1,1),opacity .45s,margin .45s}
-.sv-cap i::before{content:"";}
-.sv-card:hover img,.sv-card:focus-visible img{transform:scale(1.06)}
-.sv-card:hover::after,.sv-card:focus-visible::after{background:linear-gradient(180deg,#0a0a0a1a 10%,#0a0a0ae6)}
-.sv-card:hover .sv-cap i,.sv-card:focus-visible .sv-cap i{grid-template-rows:1fr;opacity:1;margin-top:6px}
-.sv-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(hover:none){.sv-cap i{grid-template-rows:1fr;opacity:1;margin-top:4px}}
-.sv-tabs{position:sticky;top:var(--hh);z-index:30;display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 16px;background:#ffffffeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.sv-tabs::-webkit-scrollbar{display:none}
-.sv-tabs a{flex:none;font:600 13.5px var(--sans);color:var(--soft);text-decoration:none;padding:9px 16px;border-radius:999px;transition:background .3s,color .3s}
-.sv-tabs a:hover{color:var(--ink);background:var(--tint)}
-.sv-tabs a.on{background:var(--ink);color:#fff}
-.sv{scroll-margin-top:calc(var(--hh) + 60px)}
-.sv-row{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,5vw,80px);max-width:1280px;margin:0 auto;padding:0 20px;align-items:start}
-.sv.rev .sv-fig{order:2}
-.sv-fig{position:sticky;top:calc(var(--hh) + 84px);margin:0;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px #0000001f}
-.sv-fig img{width:100%;height:100%;object-fit:cover}
-.sv-fig figcaption{position:absolute;right:18px;bottom:10px;font:800 clamp(64px,7vw,110px)/1 var(--serif);color:#fff;opacity:.9;text-shadow:0 6px 30px #0006;letter-spacing:-.04em}
-.sv-body h2{font:700 clamp(32px,3.6vw,54px)/1.06 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
-.sv-body p{color:var(--soft);font-size:17px;line-height:1.7;margin:0 0 12px;max-width:62ch}
-.sv-body .sv-lead{color:var(--ink);font-size:clamp(18px,1.5vw,20px);line-height:1.55;font-weight:500}
-.sv-h{font:600 12px var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:var(--deep);margin:34px 0 14px}
-.sv-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.sv-chips li{font:500 14.5px var(--sans);padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:border-color .3s,transform .3s,background .3s}
-.sv-chips li:hover{border-color:var(--gold);background:var(--tint);transform:translateY(-2px)}
-.sv.rev .sv-chips li,.sv.rev .sv-why>div,.sv.rev .sv-lay>div,.sv.rev .sv-steps li{background:#fff}
-.sv-why{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sv-why>div{position:relative;background:var(--page);border:1px solid var(--line);border-radius:18px;padding:20px 20px 20px 22px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.1,1),box-shadow .45s,border-color .45s}
-.sv-why>div::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--gold);transform:scaleY(.25);transform-origin:top;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.sv-why>div:hover{transform:translateY(-4px);box-shadow:0 18px 40px #00000014;border-color:#fcb04066}
-.sv-why>div:hover::before{transform:scaleY(1)}
-.sv-why b{display:block;font:700 17.5px var(--serif);margin-bottom:6px}
-.sv-why p{font-size:14.5px!important;line-height:1.6!important;margin:0!important}
-.sv-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:s}
-.sv-steps li{position:relative;background:var(--page);border:1px solid var(--line);border-radius:16px;padding:16px 14px;font:600 14.5px/1.35 var(--sans)}
-.sv-steps li i{display:block;font:700 22px var(--serif);font-style:normal;color:var(--gold);margin-bottom:8px}
-.sv-steps li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:2px;background:var(--gold)}
-.sv-lay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sv-lay>div{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px;transition:border-color .3s,transform .3s}
-.sv-lay>div:hover{border-color:var(--gold);transform:translateY(-3px)}
-.sv-lay svg{width:40px;height:40px;margin-bottom:8px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.sv-lay>div:hover svg{stroke:var(--deep)}
-.sv-lay b{font:700 15.5px var(--sans)}
-.sv-lay span{font-size:13px;color:var(--soft)}
-.sv-note{margin:26px 0 0;padding:18px 20px;border-radius:16px;background:var(--sand);color:var(--ink);font-size:15px;line-height:1.6;border-left:4px solid var(--gold)}
-.sv-note a{color:var(--ink);font-weight:600}
-.sv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 6px}
-.sv-stats>div{background:var(--night);color:#fff;border-radius:18px;padding:18px 16px}
-.sv-stats b{display:block;font:700 clamp(22px,2.2vw,30px)/1.1 var(--serif);color:var(--gold)}
-.sv-stats span{display:block;margin-top:6px;font-size:13px;line-height:1.45;color:#d8d2c8}
-.sv-acc{margin-top:22px;display:grid;gap:10px}
-.sv-acc details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 20px;transition:border-color .3s,box-shadow .3s}
-.sv-acc details[open]{border-color:#fcb04080;box-shadow:0 14px 36px #0000000f}
-.sv-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 0;font:700 18px var(--serif)}
-.sv-acc summary::-webkit-details-marker{display:none}
-.sv-acc summary i{font:600 12px var(--sans);font-style:normal;letter-spacing:.12em;color:var(--deep)}
-.sv-acc summary::after{content:"+";margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font:500 20px var(--sans);transition:transform .35s,background .35s}
-.sv-acc details[open] summary::after{transform:rotate(45deg);background:var(--gold)}
-.sv-acc details>p{margin:0 0 12px!important;font-size:15.5px!important}
-.sv-acc details>.sv-chips{margin-bottom:18px}
-.sv-acc details>.sv-chips li{font-size:13.5px;padding:7px 13px}
-.sv-cta{margin-top:34px;padding:24px;border-radius:22px;background:var(--night);color:#fff;display:flex;flex-direction:column;gap:16px}
-.sv-cta p{color:#d8d2c8!important;margin:0!important;font-size:16px!important}
-.sv-cta p b{color:#fff;font-family:var(--serif);font-size:19px;display:block;margin-bottom:4px}
-.sv-cta>div{display:flex;flex-wrap:wrap;gap:10px}
-.sv-cta .pill.gold{background:var(--gold);color:#121212}
-.sv-cta .pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #ffffff40}
-.sv-cta .pill.ghost:hover{background:#ffffff14}
+/* ---------- services page (reference layout: title, expanding photo grid, band) ---------- */
+#shero{max-width:1280px;margin:0 auto;padding:calc(var(--hh) + clamp(24px,3vw,40px)) clamp(16px,2.5vw,40px) clamp(40px,6vw,96px)}
+.svx-title{text-align:center;font:700 clamp(40px,4.4vw,64px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 clamp(28px,3.6vw,56px)}
+.svx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;height:min(80svh,820px);min-height:560px}
+.svx-row{display:flex;gap:8px;flex:1 1 0;min-height:0;transition:flex-grow .6s cubic-bezier(.22,1,.36,1)}
+.svx-row.on{flex-grow:2}
+.svx-c{position:relative;flex:1 1 0;min-width:0;border-radius:20px;overflow:hidden;background:#e8e1d7;color:#fff;text-decoration:none;isolation:isolate;transition:flex-grow .6s cubic-bezier(.22,1,.36,1)}
+.svx-c.on{flex-grow:2}
+.svx-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.svx-c.on img{transform:scale(1.04)}
+.svx-c::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0000 40%,#0a0a0ab3);transition:opacity .5s}
+.svx-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:4px;padding:clamp(16px,1.6vw,22px);text-shadow:0 1px 12px #1610107a}
+.svx-cap small{font:600 13px var(--sans);letter-spacing:.12em;color:#ffffffb3}
+.svx-cap b{font:700 clamp(19px,1.7vw,25px)/1.12 var(--serif);letter-spacing:-.01em}
+.svx-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+.svx-d>span{overflow:hidden;font-size:14px;line-height:1.5;color:#ffffffcc;max-width:30rem;padding-top:4px}
+.svx-c.on .svx-d{grid-template-rows:1fr;opacity:1}
+.svx-c:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.svx-list{display:none;list-style:none;margin:0;padding:0}
+.svx-list li{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.svx-list li:first-child{padding-top:0}
+.svx-list img{width:96px;height:96px;object-fit:cover;border-radius:18px}
+.svx-list b{display:block;font:700 20px/1.25 var(--serif)}
+.svx-list b i{font:600 20px var(--serif);font-style:normal;color:var(--deep);margin-right:8px}
+.svx-list p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
+.svx-band{margin-top:clamp(24px,3vw,40px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--night);color:#fff;border-radius:24px;padding:clamp(26px,3.4vw,44px) clamp(22px,3.4vw,44px)}
+.svx-band small{display:block;font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#ffffff99}
+.svx-band h2{font:700 clamp(26px,2.6vw,38px)/1.15 var(--serif);margin:10px 0 8px;color:#fff}
+.svx-band p{margin:0;color:#d8d2c8;font-size:15.5px}
+.svx-band .pill{background:#fff;color:var(--ink)}
+.svx-band .pill:hover{background:var(--gold)}
 .tnav a.on,.tnav a[aria-current="page"]{color:var(--ink)}
-@media(max-width:1000px){.sv-grid{grid-template-columns:repeat(2,1fr)}.sv-card,.sv-card:nth-child(n+4){grid-column:span 1;aspect-ratio:4/3.4}.sv-card:last-child{grid-column:span 2;aspect-ratio:16/8}.sv-row{grid-template-columns:1fr}.sv.rev .sv-fig{order:0}.sv-fig{position:relative;top:0;aspect-ratio:16/10}.sv-tabs{justify-content:flex-start}}
-@media(max-width:620px){.sv-grid{grid-template-columns:1fr}.sv-card,.sv-card:nth-child(n+4),.sv-card:last-child{grid-column:span 1;aspect-ratio:4/3.2}.sv-why,.sv-stats{grid-template-columns:1fr}.sv-steps{grid-template-columns:1fr 1fr}.sv-steps li:nth-child(2)::after{display:none}.sv-lay{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.svx{display:none}.svx-list{display:block}}
+@media(prefers-reduced-motion:reduce){.svx-row,.svx-c,.svx-c img,.svx-d{transition:none}}
 
 </style>
 </head>
@@ -795,149 +747,29 @@ section[id]{scroll-margin-top:var(--hh)}
 </div>
 
 <main>
-<!-- services hero + card grid -->
 <section id="shero" aria-label="Services">
-  <div class="sv-head head rv">
-    <span class="chip">Services</span>
-    <h1>Every room, one team</h1>
-    <p>Each project is handled by one dedicated HOMASM execution team, ensuring seamless coordination, transparent communication, and consistent quality from start to finish.</p>
-  </div>
-  <div class="sv-grid" id="svGrid">
-    <a class="sv-card rv" href="#residential" data-go><img src="img/svc/residential.webp" alt="A family living room designed by HOMASM" loading="eager"><span class="sv-cap"><small>01</small><b>Residential Interior Design</b><i>Complete home interiors planned around how your family lives, from layout and materials to lighting, storage and finishing.</i></span></a>
-    <a class="sv-card rv" href="#commercial" data-go><img src="img/svc/commercial.webp" alt="Abhiti Gems &amp; Jewelz showroom interior by HOMASM, Basheerbagh, Hyderabad" loading="eager"><span class="sv-cap"><small>02</small><b>Commercial Interior Design</b><i>Offices, showrooms and retail spaces designed to reflect your brand and work hard every day, delivered with clear scope and timelines.</i></span></a>
-    <a class="sv-card rv" href="#planning" data-go><img src="img/svc/planning.webp" alt="A 2D floor plan beside its 3D apartment render" loading="eager"><span class="sv-cap"><small>03</small><b>Space Planning &amp; Layout</b><i>Efficient, well-proportioned layouts that make every square foot count, resolved before any material or finish is chosen.</i></span></a>
-    <a class="sv-card rv" href="#kitchen" data-go><img src="img/svc/kitchen.webp" alt="A warm modern Indian modular kitchen with an island" loading="lazy"><span class="sv-cap"><small>04</small><b>Modular Kitchen Design</b><i>Durable, well-planned modular kitchens with smart storage, quality hardware and finishes made for everyday Indian cooking.</i></span></a>
-    <a class="sv-card rv" href="#wood" data-go><img src="img/svc/wood.webp" alt="A bedroom with herringbone wood flooring and wood panelling" loading="lazy"><span class="sv-cap"><small>05</small><b>Premium Wood &amp; Surface Solutions</b><i>Engineered wood floors, staircases and surfaces, delivered through our partnership with Wood X Studio.</i></span></a>
-  </div>
-</section>
-
-<nav class="sv-tabs" id="svTabs" aria-label="Jump to a service">
-  <a href="#residential" data-go>Residential</a><a href="#commercial" data-go>Commercial</a><a href="#planning" data-go>Space planning</a><a href="#kitchen" data-go>Modular kitchen</a><a href="#wood" data-go>Wood &amp; surfaces</a>
-</nav>
-
-<!-- 01 residential -->
-<section id="residential" class="sv sec">
-  <div class="sv-row">
-    <figure class="sv-fig rv"><img src="img/svc/residential.webp" alt="" loading="lazy"><figcaption>01</figcaption></figure>
-    <div class="sv-body">
-      <div class="rv"><span class="chip">01 · Residential</span><h2>Residential Interior Design</h2>
-      <p class="sv-lead">Your home is the most personal space you will ever own. At Homasm Interiors, we believe every room should feel like it was made just for you — because it was.</p>
-      <p>We design full home interiors across Hyderabad, bringing together your lifestyle, personality, and vision into spaces that are beautiful, liveable, and uniquely yours.</p></div>
-      <h3 class="sv-h rv">Spaces we design</h3>
-      <ul class="sv-chips rv"><li>Living Rooms</li><li>Bedrooms</li><li>Kitchens</li><li>Bathrooms</li><li>Kids' Rooms</li><li>Home Office</li></ul>
-      <h3 class="sv-h rv">Why choose Homasm Interiors</h3>
-      <div class="sv-why">
-        <div class="rv"><b>Personalised Design</b><p>Every project starts with understanding you — your lifestyle, preferences, and aspirations. No templates. No copy-paste designs.</p></div>
-        <div class="rv"><b>End-to-End Execution</b><p>From concept to handover, we manage everything — design, procurement, civil work, and finishing — under one roof.</p></div>
-        <div class="rv"><b>3D Visualisation</b><p>See your home before a single nail is hammered. We present photorealistic 3D renders so you know exactly what to expect.</p></div>
-        <div class="rv"><b>Transparent Pricing</b><p>Detailed quotations with no hidden costs. We work within your budget without compromising on quality or aesthetics.</p></div>
-      </div>
-      <h3 class="sv-h rv">Our design process</h3>
-      <ol class="sv-steps rv"><li><i>01</i>Consultation &amp; Brief</li><li><i>02</i>Concept &amp; 3D Design</li><li><i>03</i>Material Selection</li><li><i>04</i>Execution &amp; Handover</li></ol>
-      <div class="sv-cta rv"><p><b>Ready to Transform Your Home?</b> Book a free consultation with our design team in Hyderabad today.</p><div><a class="pill gold" href="#contact" data-go>Book Free Consultation</a><a class="pill ghost" href="https://wa.me/919701105981">WhatsApp Us</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 commercial -->
-<section id="commercial" class="sv sec rev" style="background:var(--tint)">
-  <div class="sv-row">
-    <figure class="sv-fig rv"><img src="img/svc/commercial.webp" alt="" loading="lazy"><figcaption>02</figcaption></figure>
-    <div class="sv-body">
-      <div class="rv"><span class="chip">02 · Commercial</span><h2>Commercial Interior Design</h2>
-      <p class="sv-lead">A well-designed commercial space does more than look impressive — it communicates your brand, boosts productivity, and leaves a lasting impression on clients and customers.</p>
-      <p>At Homasm Interiors, we create commercial interiors across Hyderabad that are functional, brand-aligned, and built to perform.</p></div>
-      <h3 class="sv-h rv">Sectors we serve</h3>
-      <ul class="sv-chips rv"><li>Corporate Offices</li><li>Retail Stores</li><li>Restaurants &amp; Cafés</li><li>Clinics &amp; Hospitals</li><li>Showrooms</li><li>Hotels &amp; Hospitality</li></ul>
-      <h3 class="sv-h rv">What sets us apart</h3>
-      <div class="sv-why">
-        <div class="rv"><b>Brand-Driven Design</b><p>We align every design decision with your brand identity — colours, materials, and layout all tell your brand story.</p></div>
-        <div class="rv"><b>Fast Turnaround</b><p>We understand business timelines. Our teams work efficiently to minimise downtime and deliver on schedule.</p></div>
-        <div class="rv"><b>Space Optimisation</b><p>We maximise every square foot — improving workflow, employee comfort, and customer experience simultaneously.</p></div>
-        <div class="rv"><b>Turnkey Delivery</b><p>Design, civil work, electrical, furniture, and finishing — all coordinated by a single point of contact.</p></div>
-      </div>
-      <h3 class="sv-h rv">Our process</h3>
-      <ol class="sv-steps rv"><li><i>01</i>Site &amp; Brief</li><li><i>02</i>Concept Design</li><li><i>03</i>Execution</li><li><i>04</i>Handover</li></ol>
-      <div class="sv-cta rv"><p><b>Let's Design Your Business Space.</b> Get a free site visit and consultation for your commercial project in Hyderabad.</p><div><a class="pill gold" href="#contact" data-go>Book Free Site Visit</a><a class="pill ghost" href="https://wa.me/919701105981">WhatsApp Us</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 space planning -->
-<section id="planning" class="sv sec">
-  <div class="sv-row">
-    <figure class="sv-fig rv"><img src="img/svc/planning.webp" alt="" loading="lazy"><figcaption>03</figcaption></figure>
-    <div class="sv-body">
-      <div class="rv"><span class="chip">03 · Space planning</span><h2>Space Planning &amp; Layout</h2>
-      <p class="sv-lead">Great interiors begin with great planning. Before colours, materials, or furniture — the layout of a space determines everything: how it feels, how you move through it, and how well it serves you.</p>
-      <p>At Homasm Interiors, our space planning service ensures every square foot of your home or office in Hyderabad is purposeful, efficient, and beautiful.</p></div>
-      <aside class="sv-note rv"><b>Did you know?</b> Most renovation regrets come not from wrong colours or furniture choices — but from poor space planning done at the very start. Getting the layout right the first time saves time, money, and frustration.</aside>
-      <h3 class="sv-h rv">What we plan for you</h3>
-      <ul class="sv-chips rv"><li>Floor Plan Optimisation</li><li>Furniture Placement</li><li>Traffic Flow &amp; Zoning</li><li>Lighting &amp; Ventilation</li></ul>
-      <h3 class="sv-h rv">Our space planning expertise</h3>
-      <div class="sv-why">
-        <div class="rv"><b>Accurate Measurements</b><p>We begin with a precise site measurement and analysis — ensuring every plan is grounded in real dimensions, not assumptions.</p></div>
-        <div class="rv"><b>Vastu-Aware Planning</b><p>We incorporate Vastu principles where desired, aligning your layout with directional harmony for a balanced, positive living environment.</p></div>
-        <div class="rv"><b>Multiple Layout Options</b><p>We don't present one plan and call it done. We explore multiple layout options with you so you make an informed, confident choice.</p></div>
-        <div class="rv"><b>Digital Floor Plans</b><p>You receive clean, professional digital floor plans that can be shared with contractors, builders, and family members effortlessly.</p></div>
-      </div>
-      <div class="sv-cta rv"><p><b>Start With the Right Layout.</b> Book a space planning consultation with Homasm Interiors — Hyderabad's trusted design team.</p><div><a class="pill gold" href="#contact" data-go>Get a Free Consultation</a><a class="pill ghost" href="https://wa.me/919701105981">WhatsApp Us</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 kitchen -->
-<section id="kitchen" class="sv sec rev" style="background:var(--tint)">
-  <div class="sv-row">
-    <figure class="sv-fig rv"><img src="img/svc/kitchen.webp" alt="" loading="lazy"><figcaption>04</figcaption></figure>
-    <div class="sv-body">
-      <div class="rv"><span class="chip">04 · Modular kitchen · Most searched</span><h2>Modular Kitchen Design</h2>
-      <p class="sv-lead">The kitchen is the heart of every Indian home — and it deserves to be designed that way.</p>
-      <p>At Homasm Interiors, we design modular kitchens in Hyderabad that are built for the way Indian families actually cook. From large family dinners to daily meals, our kitchens combine smart storage, durable finishes, and beautiful layouts into one seamless space.</p></div>
-      <h3 class="sv-h rv">Kitchen styles we design</h3>
-      <ul class="sv-chips rv"><li>Modern &amp; Minimalist</li><li>Classic &amp; Traditional</li><li>Contemporary</li></ul>
-      <h3 class="sv-h rv">Kitchen layout options</h3>
-      <div class="sv-lay rv">
-        <div><svg viewBox="0 0 40 40"><path d="M8 8v24h24"/></svg><b>L-Shape</b><span>Ideal for corner spaces</span></div>
-        <div><svg viewBox="0 0 40 40"><path d="M6 14h28"/></svg><b>Straight / One-Wall</b><span>Compact &amp; efficient</span></div>
-        <div><svg viewBox="0 0 40 40"><path d="M8 8v24h24V8"/></svg><b>U-Shape</b><span>Maximum storage</span></div>
-        <div><svg viewBox="0 0 40 40"><path d="M6 10h28"/><rect x="13" y="22" width="14" height="7" rx="1"/></svg><b>Island Kitchen</b><span>Open plan luxury</span></div>
-        <div><svg viewBox="0 0 40 40"><path d="M6 10h28M6 30h28"/></svg><b>Parallel / Galley</b><span>Two-wall efficiency</span></div>
-        <div><svg viewBox="0 0 40 40"><path d="M8 8v24h12"/><path d="M32 8v14"/></svg><b>Peninsula</b><span>Connected to dining</span></div>
-      </div>
-      <h3 class="sv-h rv">Why our kitchens are different</h3>
-      <div class="sv-why">
-        <div class="rv"><b>Designed for Indian Cooking</b><p>Deep drawers for utensils, hob placement for wok cooking, tall cabinets for pressure cookers — every detail built around Indian kitchen habits.</p></div>
-        <div class="rv"><b>Intelligent Storage</b><p>Pull-out pantry units, corner carousels, tandem boxes and magic corners — every inch of storage is optimised and accessible.</p></div>
-        <div class="rv"><b>Durable Finishes</b><p>We use moisture-resistant boards, anti-scratch laminates, and quality hardware that stands up to years of daily cooking.</p></div>
-        <div class="rv"><b>Premium Hardware</b><p>Soft-close hinges, undermount sinks, tandem drawers, and modular accessories from trusted brands — standard in every Homasm kitchen.</p></div>
-      </div>
-      <h3 class="sv-h rv">Finish &amp; material options</h3>
-      <ul class="sv-chips rv"><li>Matte Laminate</li><li>High Gloss Acrylic</li><li>Veneer Finish</li><li>Membrane / PVC Foil</li><li>Lacquered Glass</li><li>Solid Surface Countertop</li><li>Quartz / Granite Top</li><li>Stainless Steel Sink</li></ul>
-      <div class="sv-cta rv"><p><b>Design Your Dream Kitchen.</b> Book a free modular kitchen consultation with Homasm Interiors, Hyderabad.</p><div><a class="pill gold" href="#contact" data-go>Book Free Consultation</a><a class="pill ghost" href="https://wa.me/919701105981">WhatsApp Us</a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 wood -->
-<section id="wood" class="sv sec">
-  <div class="sv-row">
-    <figure class="sv-fig rv"><img src="img/svc/wood.webp" alt="" loading="lazy"><figcaption>05</figcaption></figure>
-    <div class="sv-body">
-      <div class="rv"><span class="chip">05 · In partnership with Wood X Studio</span><h2>Premium Wood &amp; Surface Solutions</h2>
-      <p class="sv-lead">Wood is the soul of great interiors. From the warmth of a teak staircase to the elegance of engineered wood floors, natural surfaces lift every space they touch.</p>
-      <p>Through our exclusive partnership with Wood X Studio, Hyderabad's premier wood solutions studio, Homasm Interiors brings you the finest wood and surface products, expertly designed and installed.</p></div>
-      <div class="sv-stats rv"><div><b>30+</b><span>years of disciplined interior execution</span></div><div><b>6,000</b><span>sq.ft experience centre in Ameerpet, Hyderabad</span></div><div><b>Floor to façade</b><span>wood and surface solutions from one partner</span></div></div>
-      <div class="sv-acc" id="svAcc">
-        <details class="rv" open><summary><i>01</i>Wooden Flooring</summary><p>Solid wood, engineered wood, designer, and laminate flooring options. Luxury underfoot for homes and commercial spaces across Hyderabad. Choose from American Walnut, Oak, Teak, Ash, and more.</p><ul class="sv-chips"><li>Solid Wood Flooring</li><li>Engineered Wood Flooring</li><li>Designer Wood Flooring</li><li>Laminate Flooring</li></ul></details>
-        <details class="rv"><summary><i>02</i>Walls &amp; Ceilings</summary><p>Transform plain walls and ceilings into design statements with fluted wood panels, exotic veneers, PVC and WPC cladding. Perfect for feature walls, TV units, headboards, and false ceilings.</p><ul class="sv-chips"><li>Fluted Wood Panels</li><li>Exotic Veneers</li><li>PVC Cladding &amp; Panels</li><li>WPC Cladding &amp; Panels</li></ul></details>
-        <details class="rv"><summary><i>03</i>Wooden Staircases</summary><p>Custom teak and hardwood staircases that become the centrepiece of your home. Crafted with attention to every grain, joint, and finish, from floating treads to classic balustrades.</p></details>
-        <details class="rv"><summary><i>04</i>Decking Solutions</summary><p>Teak, WPC, bamboo, and thermowood decking for terraces, poolsides, and outdoor areas. Beautiful, weather-resistant, and low maintenance, ideal for Hyderabad's climate.</p><ul class="sv-chips"><li>Teak Decking</li><li>WPC Decking</li><li>Bamboo Decking</li><li>Thermowood Decking</li></ul></details>
-        <details class="rv"><summary><i>05</i>Customised Pergolas</summary><p>Tailor-made pergolas in teak, thermowood, IPE, and WPC, turning your garden, terrace, or patio into a shaded, stylish outdoor retreat. Designed and installed end to end.</p><ul class="sv-chips"><li>Teak Pergolas</li><li>ThermoWood Pergolas</li><li>IPE Wood Pergolas</li><li>WPC Pergolas</li></ul></details>
-      </div>
-      <aside class="sv-note rv"><b>About Wood X Studio.</b> A 6,000 sq.ft experience centre in Ameerpet, Hyderabad, housing an exotic collection of wood floors, panels, staircases, veneers, and outdoor solutions under one roof. Visit to see, feel, and choose your materials in person. Laminates, concealed doors, louvers and more, all under one roof. <a href="https://woodxstudio.com" rel="noopener">Visit woodxstudio.com ↗</a></aside>
-      <div class="sv-cta rv"><p><b>Bring Natural Wood Into Your Space.</b> Consult with Homasm Interiors and visit the Wood X Studio experience centre.</p><div><a class="pill gold" href="#contact" data-go>Book a Design Appointment</a><a class="pill ghost" href="tel:+919701105981">Call +91 97011 05981</a></div></div>
-    </div>
+  <h1 class="svx-title rv">Services</h1>
+  <ul class="svx" id="svx" aria-label="Our services">
+    <li class="svx-row">
+      <div class="svx-c rv" tabindex="0"><img src="img/svc/residential.webp" alt="A family living room designed by HOMASM"><span class="svx-cap"><small>01</small><b>Residential Interior Design</b><span class="svx-d"><span>Complete home interiors planned around how your family lives, from layout and materials to lighting, storage and finishing.</span></span></span></div>
+      <div class="svx-c rv" tabindex="0"><img src="img/svc/commercial.webp" alt="Abhiti Gems &amp; Jewelz showroom by HOMASM, Basheerbagh, Hyderabad"><span class="svx-cap"><small>02</small><b>Commercial Interior Design</b><span class="svx-d"><span>Offices, showrooms and retail spaces designed to reflect your brand and work hard every day, delivered with clear scope and timelines.</span></span></span></div>
+      <div class="svx-c rv" tabindex="0"><img src="img/svc/planning.webp" alt="A 2D floor plan beside its 3D apartment render"><span class="svx-cap"><small>03</small><b>Space Planning &amp; Layout</b><span class="svx-d"><span>Efficient, well-proportioned layouts that make every square foot count, resolved before any material or finish is chosen.</span></span></span></div>
+    </li>
+    <li class="svx-row">
+      <div class="svx-c rv" tabindex="0"><img src="img/svc/kitchen.webp" alt="A warm modern Indian modular kitchen with an island"><span class="svx-cap"><small>04</small><b>Modular Kitchen Design</b><span class="svx-d"><span>Durable, well-planned modular kitchens with smart storage, quality hardware and finishes made for everyday Indian cooking.</span></span></span></div>
+      <div class="svx-c rv" tabindex="0"><img src="img/svc/wood.webp" alt="A bedroom with herringbone wood flooring and wood panelling"><span class="svx-cap"><small>05</small><b>Premium Wood &amp; Surface Solutions</b><span class="svx-d"><span>Engineered wood floors, staircases and surfaces, delivered through our partnership with Wood X Studio.</span></span></span></div>
+    </li>
+  </ul>
+  <ol class="svx-list" aria-label="Our services">
+    <li class="rv"><img src="img/svc/residential.webp" alt="" loading="lazy"><div><b><i>01</i>Residential Interior Design</b><p>Complete home interiors planned around how your family lives, from layout and materials to lighting, storage and finishing.</p></div></li>
+    <li class="rv"><img src="img/svc/commercial.webp" alt="" loading="lazy"><div><b><i>02</i>Commercial Interior Design</b><p>Offices, showrooms and retail spaces designed to reflect your brand and work hard every day, delivered with clear scope and timelines.</p></div></li>
+    <li class="rv"><img src="img/svc/planning.webp" alt="" loading="lazy"><div><b><i>03</i>Space Planning &amp; Layout</b><p>Efficient, well-proportioned layouts that make every square foot count, resolved before any material or finish is chosen.</p></div></li>
+    <li class="rv"><img src="img/svc/kitchen.webp" alt="" loading="lazy"><div><b><i>04</i>Modular Kitchen Design</b><p>Durable, well-planned modular kitchens with smart storage, quality hardware and finishes made for everyday Indian cooking.</p></div></li>
+    <li class="rv"><img src="img/svc/wood.webp" alt="" loading="lazy"><div><b><i>05</i>Premium Wood &amp; Surface Solutions</b><p>Engineered wood floors, staircases and surfaces, delivered through our partnership with Wood X Studio.</p></div></li>
+  </ol>
+  <div class="svx-band rv">
+    <div><small>Free consultation</small><h2>Ready to Transform Your Home?</h2><p>Book a free consultation with our design team in Hyderabad today.</p></div>
+    <a class="pill" href="#contact" data-go>Book Free Consultation</a>
   </div>
 </section>
 <!-- faq -->
@@ -1063,12 +895,10 @@ const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 rio.observe($('.fword'));
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>1?([...el.parentElement.children].indexOf(el)%4)*90:0)+'ms';rio.observe(el)});
 const count=el=>{const n=+el.dataset.count,t0=performance.now();if(RM){el.textContent=n+'+';return}const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+'+';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-/* ---------- services: sticky tabs follow the section in view; one wood panel open at a time ---------- */
-{const tabs=$$('#svTabs a'),secs=tabs.map(a=>$(a.getAttribute('href')));
- const upd=()=>{const y=innerHeight*.4;let on=-1;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)on=i});
-  tabs.forEach((a,i)=>a.classList.toggle('on',i===on));if(on>=0){const t=tabs[on],bar=$('#svTabs');const l=t.offsetLeft-bar.clientWidth/2+t.clientWidth/2;if(Math.abs(bar.scrollLeft-l)>40)bar.scrollTo({left:l,behavior:'smooth'})}};
- addEventListener('scroll',upd,{passive:true});upd();
- const ds=$$('#svAcc details');ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)ds.forEach(o=>{if(o!==d)o.open=false})}));}
+/* ---------- services: hovered or focused card grows (wider and its row taller) ---------- */
+{const g=$('#svx');if(g){const cs=$$('.svx-c',g);const set=c=>{cs.forEach(x=>x.classList.toggle('on',x===c));$$('.svx-row',g).forEach(r=>r.classList.toggle('on',!!c&&r.contains(c)))};
+ cs.forEach(c=>{c.addEventListener('pointerenter',()=>set(c));c.addEventListener('focus',()=>set(c));c.addEventListener('click',()=>set(c))});
+ g.addEventListener('pointerleave',()=>set(null));g.addEventListener('focusout',e=>{if(!g.contains(e.relatedTarget))set(null)});}}
 /* ---------- form ---------- */
 {const form=$('#enq');let msg='';
  form.addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();let ok=true;const err=(id,m)=>{$('#e-'+id).textContent=m;if(m)ok=false};
@@ -1089,7 +919,7 @@ const count=el=>{const n=+el.dataset.count,t0=performance.now();if(RM){el.textCo
   if(!el.getAttribute('aria-label')){const c=el.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' '));el.setAttribute('aria-label',c.textContent.replace(/\s+/g,' ').trim())}walk(el);el.classList.add('tx')};
  const heads=$$('h1,h2,.ztxt h3,.c4 h3,.still h3,.zz .sub').filter(el=>!el.matches(SKIP)&&!el.closest('#loader')&&el.textContent.trim());
  heads.forEach(split);
- const paras=$$('.head p,.fb-intro p,.cimg p,.ig p,.intro p,.sv-head p').filter(el=>!el.matches(SKIP));paras.forEach(el=>el.classList.add('tp'));
+ const paras=$$('.head p,.fb-intro p,.cimg p,.ig p,.intro p,.svx-band p').filter(el=>!el.matches(SKIP));paras.forEach(el=>el.classList.add('tp'));
  const chips=$$('.chip,.fb-eye').filter(el=>!el.closest('#loader'));chips.forEach(el=>el.classList.add('tc'));
  const all=[...heads,...paras,...chips];
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
