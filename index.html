@@ -617,7 +617,7 @@ section[id]{scroll-margin-top:var(--hh)}
 .kv-panel{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;background:var(--kvp);border-left:1px solid var(--kvl);min-height:0;max-height:100%}
 .kv-ph{padding:22px 22px 0}
 .kv-ph small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.kv-sp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kv-sp button{appearance:none;border:1px solid var(--kvl);background:#1d1b18;color:var(--kvt);font:600 12px var(--sans);padding:7px 11px;border-radius:999px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}.kv-sp button:hover{border-color:#ffffff40}.kv-sp button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#121212}.kv-kth{margin-top:14px}.kv.notkitchen .kv-kt,.kv.notkitchen .kv-kth,.kv.noparts .kv-part,.kv.nolights .kv-acc{display:none!important}.kv-ph h3{font:700 22px/1.2 var(--serif);margin:8px 0 4px;color:#fff}
+.kv-sp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.kv-sp button{appearance:none;border:1px solid var(--kvl);background:#1d1b18;color:var(--kvt);font:600 12px var(--sans);padding:7px 11px;border-radius:999px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}.kv-sp button:hover{border-color:#ffffff40}.kv-sp button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#121212}.kv-kth{margin-top:14px}.kv.nostyle .kv-st,.kv.nostyle .kv-sth{display:none!important}.kv-sth{margin-top:14px}.kv.notkitchen .kv-kt,.kv.notkitchen .kv-kth,.kv.noparts .kv-part,.kv.nolights .kv-acc{display:none!important}.kv-ph h3{font:700 22px/1.2 var(--serif);margin:8px 0 4px;color:#fff}
 .kv-ph p{font-size:13.5px;line-height:1.5;color:var(--kvm);margin:0}
 .kv-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 22px 0;padding:4px;background:#0f0e0d;border-radius:14px;border:1px solid var(--kvl)}
 .kv-tab{appearance:none;border:0;background:transparent;color:var(--kvm);font:600 12px var(--sans);padding:9px 4px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .3s,color .3s}
@@ -778,7 +778,7 @@ footer.site{background:var(--night)}
     </div>
   </div>
   <div class="kvwrap">
-    <div class="kv rv" id="kv">
+    <div class="kv nostyle rv" id="kv">
       <div class="kv-stage" id="kvStage">
         <img class="kv-orig" src="img/kviz/base.webp" alt="" aria-hidden="true">
         <canvas id="kvA" aria-hidden="true"></canvas><canvas id="kvB" aria-hidden="true"></canvas>
@@ -802,6 +802,8 @@ footer.site{background:var(--night)}
           <div class="kv-sp kv-kt" id="kvKType" role="group" aria-label="Kitchen type">
             <button type="button" data-v="straight" aria-pressed="true">1. Straight</button><button type="button" data-v="lshape" aria-pressed="false">2. L-Shaped</button><button type="button" data-v="ushape" aria-pressed="false">3. U-Shaped</button><button type="button" data-v="parallel" aria-pressed="false">4. Parallel</button><button type="button" data-v="island" aria-pressed="false">5. Island</button><button type="button" data-v="peninsula" aria-pressed="false">6. Peninsula</button><button type="button" data-v="gshape" aria-pressed="false">7. G-Shaped</button><button type="button" data-v="brokenu" aria-pressed="false">8. Broken U-Shaped</button>
           </div>
+          <small class="kv-sth">Design style</small>
+          <div class="kv-sp kv-st" id="kvStyle" role="group" aria-label="Design style"></div>
         </div>
         <div class="kv-tabs" role="tablist" id="kvTabs">
           <button type="button" class="kv-tab" role="tab" aria-selected="true" aria-controls="kvP0" id="kvT0"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg>Cabinets</button>
@@ -1089,7 +1091,12 @@ const count=el=>{const n=+el.dataset.count,t0=performance.now();if(RM){el.textCo
 {const root=$('#kv');if(root){
  const SW=1536,SH=864,P='img/kviz/',REF={cab:172.9,ctr:205.2,bsp:162.3};
  const SCN={straight:{n:'Straight kitchen',k:1,l:1},lshape:{n:'L-Shaped kitchen',k:1},ushape:{n:'U-Shaped kitchen',k:1},parallel:{n:'Parallel kitchen',k:1},island:{n:'Island kitchen',k:1},peninsula:{n:'Peninsula kitchen',k:1},gshape:{n:'G-Shaped kitchen',k:1},brokenu:{n:'Broken U-Shaped kitchen',k:1},
-  master:{n:'Master bedroom wardrobe',t1:'Dresser top',t2:'Mirror wall'},kids:{n:"Children's bedroom wardrobe",t1:'Desk top',t2:'Study wall'},pooja:{n:'Pooja room',t1:'Ledge',t2:'Niche wall'},tv:{n:'TV unit',t1:'Console top',t2:'Feature wall'}};
+  'master-fluted':{n:'Master wardrobe · Fluted',g:'master',t1:'Dresser top',t2:'Mirror wall'},'master-shaker':{n:'Master wardrobe · Classic shaker',g:'master',t1:'Dresser top',t2:'Mirror wall'},'master-glass':{n:'Master wardrobe · Glass & profile',g:'master',t1:'Dresser top',t2:'Mirror wall'},
+  'kids-fluted':{n:"Children's wardrobe · Fluted",g:'kids',t1:'Desk top',t2:'Study wall'},'kids-arch':{n:"Children's wardrobe · Arched shaker",g:'kids',t1:'Desk top',t2:'Study wall'},
+  'pooja-carved':{n:'Pooja room · Carved temple',g:'pooja',t1:'Idol ledge',t2:'Niche wall'},'pooja-arch':{n:'Pooja room · Temple arch & jali',g:'pooja',t1:'Idol ledge',t2:'Niche wall'},
+  tv:{n:'TV unit',g:'tv',t1:'Console top',t2:'Feature wall'}};
+ const STY={master:[['master-fluted','Fluted'],['master-shaker','Classic shaker'],['master-glass','Glass & profile']],kids:[['kids-fluted','Fluted'],['kids-arch','Arched shaker']],pooja:[['pooja-carved','Carved temple'],['pooja-arch','Temple arch & jali']]};
+ const lastS={master:'master-fluted',kids:'kids-fluted',pooja:'pooja-carved'};
  let SC='straight';const SP=()=>SC==='straight'?P:P+'s/'+SC+'/';
  const COLS=[['Alabaster','#ece8df'],['Greige','#cdc3b4'],['Mushroom','#a99b8b'],['Sage','#9aa38b'],['Olive','#6c6c50'],['Forest','#2f3e34'],['Midnight','#1f2939'],['Charcoal','#34353a'],['Clay','#b26f57'],['Marigold','#e3a63f'],['Blush','#d9b5a6'],['Ink black','#18181a']];
  const WOODS=[['Natural oak','oak'],['Smoked oak','smoked'],['Walnut','walnut']];
@@ -1195,10 +1202,11 @@ const count=el=>{const n=+el.dataset.count,t0=performance.now();if(RM){el.textCo
  let busyS=false;const go=async id=>{if(id===SC||busyS)return;busyS=true;SC=id;const sc=SCN[id];
   root.classList.toggle('noparts',!sc.l);root.classList.toggle('nolights',!sc.l);if(!sc.l)S.part='all';
   $('#kvL1').textContent=sc.k?'Counter':sc.t1;$('#kvL2').textContent=sc.k?'Backsplash':sc.t2;
-  press($('#kvSpace'),sc.k?'kitchen':id);if(sc.k)press($('#kvKType'),id);root.classList.toggle('notkitchen',!sc.k);
+  press($('#kvSpace'),sc.k?'kitchen':sc.g);if(sc.k)press($('#kvKType'),id);root.classList.toggle('notkitchen',!sc.k);const st=STY[sc.g];root.classList.toggle('nostyle',!st);if(st){lastS[sc.g]=id;$('#kvStyle').innerHTML=st.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===id}">${l}</button>`).join('')}
   stage.classList.remove('ready');try{ready=false;await setup();ready=true;ui();await render()}catch(err){console.warn(err)}stage.classList.add('ready');busyS=false};
  let lastK='straight';
- $('#kvSpace').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;go(v==='kitchen'?lastK:v)});
+ $('#kvSpace').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;go(v==='kitchen'?lastK:(lastS[v]||v))});
+ $('#kvStyle').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
  $('#kvKType').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lastK=b.dataset.v;go(lastK)});
  $('#kvLooks').addEventListener('click',e=>{const b=e.target.closest('.kv-look');if(!b)return;const l=LOOKS[+b.dataset.i];
   Object.assign(S,{cab:JSON.parse(JSON.stringify(l.cab)),fin:l.fin,ctr:l.ctr,bsp:l.bsp,mode:l.mode,temp:l.temp,look:+b.dataset.i});schedule()});
