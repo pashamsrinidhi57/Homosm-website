@@ -1,5 +1,5 @@
 /* FlexCarousel (React Bits) — vanilla port for the HOMASM site. Uses a bundled copy of ogl. */
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from './ogl.mjs';
+import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from './ogl.js';
 
 const BEND_PRESETS = {
   liquid: {
