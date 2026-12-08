@@ -676,6 +676,19 @@ section[id]{scroll-margin-top:var(--hh)}
 @media(max-width:640px){.kv{border-radius:20px}.kv-stage{aspect-ratio:4/3}.kv-stage canvas,.kv-stage .kv-orig{object-position:50% 50%}.kv-hud{gap:6px}.kv-tl{left:10px;top:10px}.kv-tr{right:10px;top:auto;bottom:10px}.kv-bl{left:10px;bottom:10px}.kv-br{display:none}.kv-spec{display:none}.kv-seg button{padding:7px 9px;font-size:11.5px}.kv-seg button span{display:none}.kv-ph{padding:18px 16px 0}.kv-tabs{margin:14px 16px 0}.kv-body{padding:4px 16px 16px}.kv-sum{padding:14px 16px 18px}.kv-sws{grid-template-columns:repeat(6,1fr)}.kv-cards{grid-template-columns:repeat(2,1fr)}.kvstats{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.kv-stage canvas,.kv-pane{transition:none;animation:none}}
 @media(min-width:1101px){.kv-panel{height:0;min-height:100%}}
+.gcar{position:relative}
+.gal{columns:auto!important;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.gal::-webkit-scrollbar{display:none}
+.gal .gi{flex:0 0 clamp(240px,27vw,380px);height:clamp(320px,32vw,460px);margin:0;scroll-snap-align:start}
+.gal .gi img{width:100%;height:100%;object-fit:cover}
+.gal .gi span{opacity:1;transform:none}.gal .gi::after{opacity:.75}
+.gnav{position:absolute;top:50%;z-index:3;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px #0006;transition:background .3s,color .3s,transform .3s}
+.gnav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gnav:hover{background:var(--gold);color:#121212;transform:scale(1.06)}
+.gprev{left:-12px}.gnext{right:-12px}
+.gprog{max-width:320px;height:3px;margin:18px auto 0;border-radius:3px;background:var(--line);overflow:hidden}
+.gprog i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+@media(max-width:700px){.gnav{display:none}.gal .gi{flex-basis:78vw;height:110vw;max-height:480px}}
 /* ===== theme: dark blues (navy page, blue cards, marigold accent) ===== */
 :root{--page:#05090F;--card:#0C1522;--tint:#08101A;--sand:#142238;--line:#1A2638;--ink:#EAF1FB;--soft:#A3B4CC;--night:#020408;--teal:#16263F;--deep:#F5B54A}
 html{color-scheme:dark;background:var(--page)}
@@ -910,9 +923,14 @@ footer.site{background:var(--night)}
 <!-- gallery -->
 <section id="gallery" class="sec">
   <div class="wrap">
-    <div class="head rv"><span class="chip">Gallery</span><h2>Inside our homes</h2><p>Every photograph is a HOMASM project. Tap any image to see it larger.</p></div>
+    <div class="head rv"><span class="chip">Gallery</span><h2>Inside our homes</h2><p>Every photograph is a HOMASM project. Swipe or use the arrows, and tap any image to see it larger.</p></div>
     <div class="gtabs" id="gtabs" role="tablist" aria-label="Filter gallery"></div>
-    <div class="gal" id="gal"></div>
+    <div class="gcar">
+      <button class="gnav gprev" id="gPrev" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="gal" id="gal" aria-roledescription="carousel"></div>
+      <button class="gnav gnext" id="gNext" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="gprog" aria-hidden="true"><i id="gBar"></i></div>
   </div>
 </section>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden><button class="lbx-x" id="lbxX" aria-label="Close">×</button><button class="lbx-p" id="lbxP" aria-label="Previous photo">←</button><figure><img id="lbxI" alt=""><figcaption id="lbxC"></figcaption></figure><button class="lbx-n" id="lbxN" aria-label="Next photo">→</button></div>
@@ -1413,7 +1431,19 @@ async function buildHero(){
  const rooms=['All',...ROOMS.map(r=>r[0])];
  $('#gtabs').innerHTML=rooms.map((r,i)=>`<button type="button" role="tab" aria-selected="${!i}">${esc(r)}</button>`).join('');
  const tabs=$$('#gtabs button'),gis=$$('.gi',gal);gis.forEach(g=>rio.observe(g));
- tabs.forEach((t,k)=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));gis.forEach(g=>g.classList.toggle('out',k>0&&g.dataset.room!==rooms[k]))});
+ tabs.forEach((t,k)=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));gis.forEach(g=>g.classList.toggle('out',k>0&&g.dataset.room!==rooms[k]));gal.scrollTo({left:0,behavior:'auto'});prog()});
+ /* straight carousel: arrows, swipe, auto-slide, pause on hover/touch */
+ const stepW=()=>{const g=gis.find(x=>!x.classList.contains('out'));return g?g.getBoundingClientRect().width+16:300};
+ const max=()=>gal.scrollWidth-gal.clientWidth-4;
+ const go=d=>{if(d>0&&gal.scrollLeft>=max())gal.scrollTo({left:0});else if(d<0&&gal.scrollLeft<=4)gal.scrollTo({left:max()+4});else gal.scrollBy({left:d*stepW()})};
+ $('#gPrev').onclick=()=>{go(-1);hold()};$('#gNext').onclick=()=>{go(1);hold()};
+ const bar=$('#gBar'),prog=()=>{const m=gal.scrollWidth-gal.clientWidth;bar.style.width=(m>0?Math.max(8,gal.scrollLeft/m*100):100)+'%'};
+ gal.addEventListener('scroll',prog,{passive:true});prog();
+ let paused=false,inView=false,t=0;const hold=()=>{t=performance.now()};
+ ['pointerenter','focusin','touchstart'].forEach(e=>gal.parentNode.addEventListener(e,()=>paused=true,{passive:true}));
+ ['pointerleave','focusout','touchend'].forEach(e=>gal.parentNode.addEventListener(e,()=>{paused=false;hold()},{passive:true}));
+ new IntersectionObserver(es=>{inView=es[0].isIntersecting},{threshold:.3}).observe(gal);
+ if(!RM)setInterval(()=>{if(!paused&&inView&&lb.hidden&&performance.now()-t>3000)go(1)},3500);
  const lb=$('#lbx'),li=$('#lbxI'),lc=$('#lbxC');let cur=0,lastF=null;
  const vis=()=>gis.filter(g=>!g.classList.contains('out')).map(g=>+g.dataset.i);
  const show=i=>{cur=i;const it=ITEMS[i];li.src=`img/${it.img}.webp`;li.alt=`${it.room} — ${it.cap}`;lc.textContent=`${it.room} · ${it.cap}`};
