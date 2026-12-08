@@ -1320,7 +1320,7 @@ const lbar=$('#lbar'),ltxt=$('#ltxt');
 const setL=(p,t)=>{lbar.style.transform=`scaleX(${p})`;if(t)ltxt.textContent=t};
 /* ---------- hero: scroll builds the villa, then steps inside to build the kitchen ---------- */
 async function buildHero(){
- const SETS=[{dir:'hx',n:121,f:[]},{dir:'hk',n:121,f:[]}],src=(s,i)=>`img/${s.dir}/${String(i).padStart(3,'0')}.webp`;
+ const SETS=[{dir:'hx',n:121,f:[]},{dir:'hk',n:121,f:[]}],src=(s,i)=>`img/${s.dir}/${String(i).padStart(3,'0')}.webp${s.dir==='hk'?'?v=k2':''}`;
  // timeline (0..1 of the hero's scroll): intro, villa build, walk-in, kitchen build, hold
  const I0=.06,A0=.06,A1=.45,T1=.55,B1=.94;
 
