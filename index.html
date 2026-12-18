@@ -714,16 +714,30 @@ section[id]{scroll-margin-top:var(--hh)}
 .dock.open .dock-t svg:not(.x){opacity:0;transform:rotate(90deg)}.dock.open .dock-t .x{opacity:1;transform:none}
 .dock.off{transform:translateY(120%);opacity:0}
 @media(prefers-reduced-motion:reduce){.dock a,.dock-t svg{transition:opacity .2s}}
-/* Design-your-home panel: one scrolling column with a visible scrollbar; tabs pinned on top, summary pinned at the bottom */
+/* Design-your-home layout: a labelled toolbar on top (space / layout / style), the preview on the left, a tidy options panel on the right */
+.kv{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,380px)}
+.kv-bar{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px 16px;padding:16px 22px;border-bottom:1px solid var(--kvl);background:var(--kvp)}
+.kv-bar small{margin:0!important;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kv-bar .kv-sp{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.kv-bar .kv-sp::-webkit-scrollbar{display:none}
+.kv-bar .kv-sp button{flex:none;white-space:nowrap;padding:8px 14px;font-size:12.5px}
+.kv-stage{grid-column:1;grid-row:2}
+.kv-looks{grid-column:1;grid-row:3}
+.kv-panel{grid-column:2;grid-row:2/span 2}
+.kv-tabs{margin:16px 18px 0}
+.kv-body{padding:4px 18px 18px}
+.kv-sum{padding:14px 18px 18px}
 @media(min-width:1101px){
  .kv-panel{position:relative;contain:size;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold) #ffffff12;scroll-behavior:smooth}
- .kv-panel::-webkit-scrollbar{width:9px}.kv-panel::-webkit-scrollbar-track{background:#ffffff0d;border-radius:9px;margin:10px 0}
- .kv-panel::-webkit-scrollbar-thumb{background:var(--gold);border-radius:9px;border:2px solid var(--kvp)}
- .kv-body{flex:none;overflow:visible;padding-bottom:22px}
- .kv-tabs{position:sticky;top:0;z-index:4;margin:14px 0 0;border-radius:0;border-width:0 0 1px;padding:8px 22px;background:var(--kvp);box-shadow:0 10px 16px -10px #0009}
- .kv-tabs .kv-tab{border-radius:10px}
- .kv-sum{position:sticky;bottom:0;z-index:4;margin-top:auto;box-shadow:0 -16px 24px -10px #0009}
+ .kv-panel::-webkit-scrollbar{width:8px}.kv-panel::-webkit-scrollbar-track{background:#ffffff0d;border-radius:8px;margin:10px 0}
+ .kv-panel::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px;border:2px solid var(--kvp)}
+ .kv-body{flex:none;overflow:visible}
+ .kv-tabs{position:sticky;top:0;z-index:4;margin:0;border-radius:0;border-width:0 0 1px;padding:12px 18px;background:var(--kvp);box-shadow:0 10px 16px -12px #0009}
+ .kv-sum{position:sticky;bottom:0;z-index:4;margin-top:auto;box-shadow:0 -16px 24px -12px #0009}
 }
+@media(max-width:1100px){.kv-bar,.kv-stage,.kv-looks,.kv-panel{grid-column:1;grid-row:auto}.kv-bar{grid-template-columns:1fr;gap:6px;padding:14px 16px}.kv-bar small{margin-top:6px!important}}
+.kv-look{background:#21495a}.kv-look[aria-pressed="true"]{background:#2a5668}
+.kv-body .kv-h{margin:14px 0 9px}
 .kv-more{position:absolute;left:50%;top:-44px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 12px var(--sans);color:var(--petrol);background:var(--gold);padding:7px 13px;border-radius:999px;box-shadow:0 6px 16px #0007;cursor:pointer;border:0;transition:opacity .3s,transform .3s}
 .kv-more i{font-style:normal;display:inline-block;animation:kvbob 1.4s ease-in-out infinite}
 .kv-more[hidden]{display:inline-flex!important;opacity:0;pointer-events:none;transform:translate(-50%,6px)}
@@ -873,6 +887,17 @@ footer.site a{color:#ECEEEFcc}footer.site a:hover{color:var(--gold)}
   </div>
   <div class="kvwrap">
     <div class="kv nostyle rv" id="kv">
+          <div class="kv-ph kv-bar"><small>Space</small>
+            <div class="kv-sp" id="kvSpace" role="group" aria-label="Space">
+              <button type="button" data-v="kitchen" aria-pressed="true">Kitchen</button><button type="button" data-v="master" aria-pressed="false">Master bedroom</button><button type="button" data-v="kids" aria-pressed="false">Children's bedroom</button><button type="button" data-v="pooja" aria-pressed="false">Pooja room</button><button type="button" data-v="tv" aria-pressed="false">TV unit</button>
+            </div>
+            <small class="kv-kth">Layout</small>
+            <div class="kv-sp kv-kt" id="kvKType" role="group" aria-label="Kitchen type">
+              <button type="button" data-v="straight" aria-pressed="true">1. Straight</button><button type="button" data-v="lshape" aria-pressed="false">2. L-Shaped</button><button type="button" data-v="ushape" aria-pressed="false">3. U-Shaped</button><button type="button" data-v="parallel" aria-pressed="false">4. Parallel</button><button type="button" data-v="island" aria-pressed="false">5. Island</button><button type="button" data-v="peninsula" aria-pressed="false">6. Peninsula</button><button type="button" data-v="gshape" aria-pressed="false">7. G-Shaped</button><button type="button" data-v="brokenu" aria-pressed="false">8. Broken U-Shaped</button>
+            </div>
+            <small class="kv-sth">Style</small>
+            <div class="kv-sp kv-st" id="kvStyle" role="group" aria-label="Design style"></div>
+          </div>
       <div class="kv-stage" id="kvStage">
         <img class="kv-orig" src="img/kviz/base.webp" alt="" aria-hidden="true">
         <canvas id="kvA" aria-hidden="true"></canvas><canvas id="kvB" aria-hidden="true"></canvas>
@@ -888,17 +913,6 @@ footer.site a{color:#ECEEEFcc}footer.site a:hover{color:var(--gold)}
       </div>
       <div class="kv-looks" id="kvLooks" role="group" aria-label="Curated looks"><span>Curated looks</span></div>
       <aside class="kv-panel" aria-label="Customise your kitchen">
-        <div class="kv-ph"><small>Choose a space</small>
-          <div class="kv-sp" id="kvSpace" role="group" aria-label="Space">
-            <button type="button" data-v="kitchen" aria-pressed="true">Kitchen</button><button type="button" data-v="master" aria-pressed="false">Master bedroom</button><button type="button" data-v="kids" aria-pressed="false">Children's bedroom</button><button type="button" data-v="pooja" aria-pressed="false">Pooja room</button><button type="button" data-v="tv" aria-pressed="false">TV unit</button>
-          </div>
-          <small class="kv-kth">Kitchen type</small>
-          <div class="kv-sp kv-kt" id="kvKType" role="group" aria-label="Kitchen type">
-            <button type="button" data-v="straight" aria-pressed="true">1. Straight</button><button type="button" data-v="lshape" aria-pressed="false">2. L-Shaped</button><button type="button" data-v="ushape" aria-pressed="false">3. U-Shaped</button><button type="button" data-v="parallel" aria-pressed="false">4. Parallel</button><button type="button" data-v="island" aria-pressed="false">5. Island</button><button type="button" data-v="peninsula" aria-pressed="false">6. Peninsula</button><button type="button" data-v="gshape" aria-pressed="false">7. G-Shaped</button><button type="button" data-v="brokenu" aria-pressed="false">8. Broken U-Shaped</button>
-          </div>
-          <small class="kv-sth">Design style</small>
-          <div class="kv-sp kv-st" id="kvStyle" role="group" aria-label="Design style"></div>
-        </div>
         <div class="kv-tabs" role="tablist" id="kvTabs">
           <button type="button" class="kv-tab" role="tab" aria-selected="true" aria-controls="kvP0" id="kvT0"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M10 11v2M14 11v2"/></svg>Cabinets</button>
           <button type="button" class="kv-tab" role="tab" aria-selected="false" aria-controls="kvP1" id="kvT1"><svg viewBox="0 0 24 24"><path d="M2 10h20v4H2zM4 14v7M20 14v7"/></svg><span id="kvL1">Counter</span></button>
@@ -1168,7 +1182,7 @@ $('#mq1').innerHTML=r1+r1+r1+r1;$('#mq2').innerHTML=r2+r2+r2+r2;
 
 /* ---------- design-your-home: scroll cue + tabs bring their options into view ---------- */
 {const pn=$('.kv-panel'),sum=$('.kv-sum'),body=$('.kv-body'),tabs=$('.kv-tabs'),wideKv=matchMedia('(min-width:1101px)');
- if(pn&&sum&&body){const cue=document.createElement('button');cue.type='button';cue.className='kv-more';cue.innerHTML='Scroll for colours &amp; finishes <i aria-hidden="true">↓</i>';sum.style.position=sum.style.position||'';sum.prepend(cue);
+ if(pn&&sum&&body){const cue=document.createElement('button');cue.type='button';cue.className='kv-more';cue.innerHTML='More options <i aria-hidden="true">↓</i>';sum.style.position=sum.style.position||'';sum.prepend(cue);
   const upd=()=>{cue.hidden=!wideKv.matches||pn.scrollHeight-pn.clientHeight<24||pn.scrollTop>Math.min(body.offsetTop-tabs.offsetHeight-30,pn.scrollHeight-pn.clientHeight-40)};
   const toBody=()=>{if(wideKv.matches)pn.scrollTo({top:body.offsetTop-tabs.offsetHeight-6})};
   cue.onclick=toBody;pn.addEventListener('scroll',upd,{passive:true});new ResizeObserver(upd).observe(pn);wideKv.addEventListener('change',upd);

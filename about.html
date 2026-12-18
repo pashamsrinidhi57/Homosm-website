@@ -714,16 +714,30 @@ section[id]{scroll-margin-top:var(--hh)}
 .dock.open .dock-t svg:not(.x){opacity:0;transform:rotate(90deg)}.dock.open .dock-t .x{opacity:1;transform:none}
 .dock.off{transform:translateY(120%);opacity:0}
 @media(prefers-reduced-motion:reduce){.dock a,.dock-t svg{transition:opacity .2s}}
-/* Design-your-home panel: one scrolling column with a visible scrollbar; tabs pinned on top, summary pinned at the bottom */
+/* Design-your-home layout: a labelled toolbar on top (space / layout / style), the preview on the left, a tidy options panel on the right */
+.kv{grid-template-columns:minmax(0,1fr) clamp(320px,26vw,380px)}
+.kv-bar{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px 16px;padding:16px 22px;border-bottom:1px solid var(--kvl);background:var(--kvp)}
+.kv-bar small{margin:0!important;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.kv-bar .kv-sp{margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.kv-bar .kv-sp::-webkit-scrollbar{display:none}
+.kv-bar .kv-sp button{flex:none;white-space:nowrap;padding:8px 14px;font-size:12.5px}
+.kv-stage{grid-column:1;grid-row:2}
+.kv-looks{grid-column:1;grid-row:3}
+.kv-panel{grid-column:2;grid-row:2/span 2}
+.kv-tabs{margin:16px 18px 0}
+.kv-body{padding:4px 18px 18px}
+.kv-sum{padding:14px 18px 18px}
 @media(min-width:1101px){
  .kv-panel{position:relative;contain:size;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold) #ffffff12;scroll-behavior:smooth}
- .kv-panel::-webkit-scrollbar{width:9px}.kv-panel::-webkit-scrollbar-track{background:#ffffff0d;border-radius:9px;margin:10px 0}
- .kv-panel::-webkit-scrollbar-thumb{background:var(--gold);border-radius:9px;border:2px solid var(--kvp)}
- .kv-body{flex:none;overflow:visible;padding-bottom:22px}
- .kv-tabs{position:sticky;top:0;z-index:4;margin:14px 0 0;border-radius:0;border-width:0 0 1px;padding:8px 22px;background:var(--kvp);box-shadow:0 10px 16px -10px #0009}
- .kv-tabs .kv-tab{border-radius:10px}
- .kv-sum{position:sticky;bottom:0;z-index:4;margin-top:auto;box-shadow:0 -16px 24px -10px #0009}
+ .kv-panel::-webkit-scrollbar{width:8px}.kv-panel::-webkit-scrollbar-track{background:#ffffff0d;border-radius:8px;margin:10px 0}
+ .kv-panel::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px;border:2px solid var(--kvp)}
+ .kv-body{flex:none;overflow:visible}
+ .kv-tabs{position:sticky;top:0;z-index:4;margin:0;border-radius:0;border-width:0 0 1px;padding:12px 18px;background:var(--kvp);box-shadow:0 10px 16px -12px #0009}
+ .kv-sum{position:sticky;bottom:0;z-index:4;margin-top:auto;box-shadow:0 -16px 24px -12px #0009}
 }
+@media(max-width:1100px){.kv-bar,.kv-stage,.kv-looks,.kv-panel{grid-column:1;grid-row:auto}.kv-bar{grid-template-columns:1fr;gap:6px;padding:14px 16px}.kv-bar small{margin-top:6px!important}}
+.kv-look{background:#21495a}.kv-look[aria-pressed="true"]{background:#2a5668}
+.kv-body .kv-h{margin:14px 0 9px}
 .kv-more{position:absolute;left:50%;top:-44px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font:600 12px var(--sans);color:var(--petrol);background:var(--gold);padding:7px 13px;border-radius:999px;box-shadow:0 6px 16px #0007;cursor:pointer;border:0;transition:opacity .3s,transform .3s}
 .kv-more i{font-style:normal;display:inline-block;animation:kvbob 1.4s ease-in-out infinite}
 .kv-more[hidden]{display:inline-flex!important;opacity:0;pointer-events:none;transform:translate(-50%,6px)}
